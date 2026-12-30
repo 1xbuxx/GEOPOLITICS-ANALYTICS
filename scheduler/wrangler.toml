@@ -4,7 +4,7 @@ compatibility_date = "2026-12-23"
 workers_dev = false
 preview_urls = false
 
-# Every 15 minutes: 96 runs/day, 4 KV writes/run (3 copies + status) = 384 writes/day,
+# Every 15 minutes: 96 runs/day, 5 KV writes/run (4 copies + status) = 480 writes/day,
 # under the Workers Free limit of 1,000 KV writes/day.
 [triggers]
 crons = ["*/15 * * * *"]

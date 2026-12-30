@@ -92,3 +92,20 @@ It uses the bundled list `runtime_data/polish/search_index.js` (Natural Earth co
 
 ## Satellite beams and ground footprints
 Military/recon beams and ground footprints (and the grey Starlink ones) are drawn steady: fainter beams, small faint footprint rings with a thin outline, and dimmer trails. Nothing pulses or blinks. Satellite tracking, icons, hover and click cards are unchanged.
+
+## Live trending + Scout (30 Dec 2026)
+
+- **X NEWS · LIVE TRENDING** no longer shows the saved 22 Dec X snapshot (that file is
+  no longer loaded, and the LIVE NEWS panel has no saved-copy fallback). It clusters the
+  live 13-outlet news wire into the stories most outlets are carrying now, ranked by
+  outlet count and recency, refreshing every 60 seconds; new clusters pop in marked NEW.
+  Labels stay honest: LIVE only when the wire is fresh, otherwise CACHED/OFFLINE.
+- **SCOUT · LIVE SIGNALS** replaces the duplicate World News panel under the Signal
+  Chain and closes the empty SCOUT gap: live place signals (reporting cadence, media
+  amplification, sentiment shifts) computed from the current wire. The scheduler now
+  also writes them to KV as the `scout` copy on the same 15-minute schedule, served by
+  `_worker.js` at `/runtime_data/offline/scout.js`.
+- **Signal Chain** dedupes identical headlines across outlets into one row (other
+  outlets named as "also …"), newest first, new signals marked NEW, refreshing every
+  90 seconds. The GDELT Live Wire drops anything already shown in the Signal Chain, so
+  one story appears once on screen.

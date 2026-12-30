@@ -2,7 +2,7 @@
 // Sources, in order:
 //   1. Local Node server route /api/live/news-panel (public RSS: BBC, Al Jazeera, France 24, DW, Google News).
 //   2. Static hosting (no backend): Wikipedia Current events via the Wikipedia API, which browsers may read.
-//   3. If neither answers: the saved copy in runtime_data/polish/x_briefing.js, labelled CACHED with its pull time.
+//   3. If neither answers: an honest unavailable message. The old saved 22 Dec X snapshot is never shown.
 // Nothing else on the dashboard is changed.
 (() => {
   'use strict';
@@ -134,12 +134,6 @@
     return { mode: 'wiki', source: 'Wikipedia Current events', fetched_at: new Date().toISOString(), page_edited: rev, topics, timeKind: 'day' };
   }
 
-  function fromSaved() {
-    const d = window.X_BRIEFING;
-    if (!d || !Array.isArray(d.topics)) return null;
-    const topics = d.topics.map((t) => ({ ...t, stories: [...t.stories].sort((a, b) => stamp(b) - stamp(a)) }));
-    return { mode: 'cached', source: 'Saved X news copy', fetched_at: d.pulled, pulledLabel: d.pulledLabel, topics, timeKind: 'updated' };
-  }
   // Saved X copy stores Pacific labels like "Tue, Dec 22, 7:21 PM PT"; turn them into a sortable stamp.
   function stamp(s) {
     if (s.published) return Date.parse(s.published) || 0;
@@ -156,7 +150,7 @@
     let next = null;
     try { next = await fromServer(); } catch (e) { lastError = String(e.message || e); }
     if (!next) { try { next = await fromWikipedia(); } catch (e) { lastError = String(e.message || e); } }
-    if (!next && (!feed || feed.mode === 'cached')) next = fromSaved();
+    // No saved-snapshot fallback: a stale copy must never pose as current news.
     if (next) {
       const ids = new Set(next.topics.flatMap((t) => t.stories.map((s) => s.id)));
       if (seenIds && feed && feed.mode === next.mode) {

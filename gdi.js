@@ -100,13 +100,13 @@
   function renderOfflineNotice(container) {
     container.innerHTML = `
       <div class="gdi-banner err">
-        <strong>FILE MODE: showing saved copies (no local server)</strong><br />
+        <strong>Data Intel backend is not connected on this host</strong><br />
         The map, layers, satellites and news use the saved copies bundled in <code>runtime_data/offline/</code>, refreshed live where the source allows browser requests.<br />
         API acquisition, secret management (<code>.env</code>), SQLite provenance storage, STAC satellite search, and self-evaluation require the local zero-dependency Node.js server.<br />
         Run: <code>node server/index.js</code> in <code>PROJECT OSINT</code>, then open <code>http://127.0.0.1:8787</code>.
       </div>
       <div class="gdi-banner">
-        The standard HUD tabs (Map, Aircraft, Vessels, Nigeria, US Bases, Signal Chain, and client-side GDELT Wire) continue working even offline.
+        The map, Signal Chain, Scout, X News live trending, layers and satellites keep working here with live/scheduled data. Data Intel sub-views open when the local server is running — nothing here is faked.
       </div>`;
   }
 

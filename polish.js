@@ -902,8 +902,8 @@
     band.id = 'bottom-band';
     band.setAttribute('aria-label', 'Global theatres and news');
     band.innerHTML = '<div class="bb-col" id="bb-theatres"><div class="bb-head"><span>◈ GLOBAL THEATRES</span><span class="bb-tools"><button type="button" class="tz-push" id="bb-tz-push" title="Push Global theatres aside">PUSH ›</button></span></div><div class="bb-body" id="bb-theatres-body"></div></div>'
-      + '<div class="bb-col" id="bb-news"><div class="bb-head"><span>▤ WORLD NEWS</span><span class="bb-meta" id="bb-news-meta"></span></div><div class="bb-body" id="bb-news-body"><div class="empty-state">Loading news…</div></div></div>'
-      + '<div class="bb-col" id="bb-x"><div class="bb-head"><span>𝕏 X NEWS · TRENDING</span><span class="bb-meta" id="bb-x-meta"></span></div><div class="bb-body" id="bb-x-body"></div></div>';
+      + '<div class="bb-col" id="bb-news"><div class="bb-head"><span>◎ SCOUT · LIVE SIGNALS</span><span class="bb-meta" id="bb-news-meta"></span></div><div class="bb-body" id="bb-news-body"><div class="empty-state">Scouting live signals…</div></div></div>'
+      + '<div class="bb-col" id="bb-x"><div class="bb-head"><span>𝕏 X NEWS · LIVE TRENDING</span><span class="bb-meta" id="bb-x-meta"></span></div><div class="bb-body" id="bb-x-body"><div class="empty-state">Connecting to live events…</div></div></div>';
     ctr.appendChild(band);
     const reopen = document.createElement('button');
     reopen.type = 'button';
@@ -939,33 +939,94 @@
     window.addEventListener('resize', place);
 
     const link = (u, t) => '<a href="' + esc(safeUrl(u)) + '" target="_blank" rel="noopener noreferrer">' + esc(t) + '</a>';
-    async function worldNews() {
+    const ago = (ts) => { const m = Math.max(0, Math.round((Date.now() - ts) / 60000)); return m < 1 ? 'just now' : m < 60 ? m + 'm ago' : Math.round(m / 60) + 'h ago'; };
+    const stateLabel = (d) => d && !d.offline_saved_copy && d.data_state !== 'stale_gap' ? 'LIVE' : 'CACHED';
+
+    // SCOUT: live place signals computed from the current news wire (reporting cadence,
+    // media amplification, sentiment shifts). Replaces the old duplicate World News list
+    // and the empty SCOUT gap: same scheduled analysis the Analysis tags use, refreshed
+    // every minute, newest signal first. No headlines are repeated here.
+    let scoutSeen = null;
+    async function scoutPanel() {
       const box = $('bb-news-body');
-      let items = [];
-      let label = '';
       try {
-        const r = await fetch('/api/live/news?limit=60');
-        const d = await r.json();
-        items = (d.items || []).map((i) => ({ t: i.title, u: i.url, s: i.source_name || i.source || '', at: i.pub_date || '' }));
-        label = (d.data_state === 'live_feed' ? 'LIVE' : 'CACHED') + ' · ' + (d.source || 'news wire');
-      } catch { /* no news */ }
-      if (!items.length) { box.innerHTML = '<div class="empty-state">No news loaded.</div>'; return; }
-      $('bb-news-meta').textContent = label;
-      box.innerHTML = items.slice(0, 40).map((i) => '<div class="bb-item">' + link(i.u, i.t) + '<small>' + esc(i.s) + (i.at ? ' · ' + esc(fmt(i.at)) : '') + '</small></div>').join('');
+        const d = await (await fetch('/api/analysis')).json();
+        const sigs = (d.place_signals || []).slice().sort((a, b) =>
+          (Date.parse(b.headlines?.[0]?.time || 0) || 0) - (Date.parse(a.headlines?.[0]?.time || 0) || 0));
+        const keys = sigs.map((x) => x.place + '|' + x.tag);
+        const fresh = scoutSeen ? new Set(keys.filter((k) => !scoutSeen.has(k))) : new Set();
+        scoutSeen = new Set(keys);
+        $('bb-news-meta').textContent = stateLabel(d) + ' · ' + sigs.length + ' signals · ' + fmt(d.fetched_at);
+        const top = $('box-scout');
+        if (top) { top.innerHTML = 'SCOUT ' + badge(d.offline_saved_copy ? 'cached_last_known' : (d.data_state || 'live_feed')) + ' ' + sigs.length; top.title = 'Live scout signals updated ' + (d.fetched_at || ''); }
+        box.innerHTML = sigs.length ? sigs.map((x) => {
+          const h = (x.headlines || [])[0] || {};
+          return '<div class="bb-item scout-item' + (fresh.has(x.place + '|' + x.tag) ? ' bb-new' : '') + '">'
+            + '<span class="scout-place">' + esc(x.place) + '</span> <span class="scout-tag">' + esc(x.tag) + '</span>'
+            + (fresh.has(x.place + '|' + x.tag) ? ' <span class="bb-newtag">NEW</span>' : '')
+            + '<small>' + esc(x.detail || '') + '</small>'
+            + (h.title ? '<small>' + link(h.url, h.title) + ' · ' + esc(h.source || '') + '</small>' : '')
+            + '</div>';
+        }).join('') : '<div class="empty-state">No scout signals right now. The wire is quiet — this refreshes every minute.</div>';
+      } catch {
+        if (!box.querySelector('.scout-item')) box.innerHTML = '<div class="empty-state">Scout signals unavailable. Retrying every minute.</div>';
+        $('bb-news-meta').textContent = 'OFFLINE · retrying';
+      }
     }
-    function xNews() {
+
+    // X NEWS · LIVE TRENDING: connected to real life. The old panel showed a saved
+    // 22 Dec X snapshot forever. Now it clusters the live news wire (13 outlets,
+    // refreshed by the scheduler every 15 min + browser-live wires) into the stories
+    // most outlets are carrying right now, newest first. New clusters pop in marked
+    // NEW on each 60-second refresh; nothing is shown from the saved snapshot.
+    const STOP = new Set('the a an and or of to in on for with as at by from is are was were be been it its this that after over under amid says say said will would could has have had not but who what when where how new live update updates'.split(' '));
+    const tokens = (t) => new Set(String(t || '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w)));
+    function cluster(items) {
+      const clusters = [];
+      for (const i of items) {
+        const tk = tokens(i.title);
+        if (!tk.size) continue;
+        let best = null; let bestScore = 0;
+        for (const c of clusters) {
+          let inter = 0; tk.forEach((w) => { if (c.tk.has(w)) inter++; });
+          const score = inter / Math.min(tk.size, c.tk.size);
+          if (score > bestScore) { bestScore = score; best = c; }
+        }
+        if (best && bestScore >= 0.45) {
+          best.items.push(i); tk.forEach((w) => best.tk.add(w));
+          if ((i.pub_ts || 0) > best.latest) { best.latest = i.pub_ts; best.head = i; }
+        } else clusters.push({ tk, items: [i], head: i, latest: i.pub_ts || 0, key: [...tk].sort().slice(0, 6).join('-') });
+      }
+      return clusters.map((c) => {
+        const outlets = [...new Set(c.items.map((i) => i.source_name || i.source || ''))].filter(Boolean);
+        const ageH = Math.max(0, (Date.now() - c.latest) / 3600000);
+        return { ...c, outlets, score: outlets.length * 12 + c.items.length * 2 - ageH * 3 };
+      }).sort((a, b) => b.score - a.score || b.latest - a.latest);
+    }
+    let trendSeen = null;
+    async function xNews() {
       const box = $('bb-x-body');
-      const d = window.X_BRIEFING;
-      if (!d || !Array.isArray(d.topics)) { box.innerHTML = '<div class="empty-state">No saved X news copy.</div>'; return; }
-      const stories = d.topics.flatMap((t) => t.stories.map((x) => ({ ...x, topic: t.label })));
-      $('bb-x-meta').textContent = 'CACHED · saved X copy ' + (d.pulledLabel || '');
-      box.innerHTML = '<div class="bb-note">Saved X news stories from the last pull. Live X trending is not available from this static page, so this list is not live.</div>'
-        + stories.map((x) => '<div class="bb-item">' + link(x.u, x.h) + '<small>' + esc(x.topic) + (x.t ? ' · ' + esc(x.t) : '') + '</small></div>').join('');
+      try {
+        const d = await (await fetch('/api/live/news?limit=300')).json();
+        const items = (d.items || []).filter((i) => i.title && i.pub_ts && Date.now() - i.pub_ts < 48 * 3600000);
+        if (!items.length) throw new Error('no live items');
+        const ranked = cluster(items).slice(0, 18);
+        const fresh = trendSeen ? new Set(ranked.filter((c) => !trendSeen.has(c.key)).map((c) => c.key)) : new Set();
+        trendSeen = new Set(ranked.map((c) => c.key));
+        $('bb-x-meta').textContent = stateLabel(d) + ' · ' + items.length + ' headlines · updated ' + fmt(d.updated_at || d.fetched_at);
+        box.innerHTML = ranked.map((c, n) => '<div class="bb-item trend-item' + (fresh.has(c.key) ? ' bb-new' : '') + '">'
+          + '<span class="trend-rank">' + (n + 1) + '</span> ' + link(c.head.url, c.head.title)
+          + (fresh.has(c.key) ? ' <span class="bb-newtag">NEW</span>' : '')
+          + '<small>' + c.outlets.length + (c.outlets.length === 1 ? ' outlet' : ' outlets') + ' · latest ' + ago(c.latest) + ' · ' + esc(c.outlets.slice(0, 4).join(', ')) + '</small></div>').join('');
+      } catch {
+        if (!box.querySelector('.trend-item')) box.innerHTML = '<div class="empty-state">Live trending unavailable right now. Retrying every minute — no saved snapshot is shown.</div>';
+        $('bb-x-meta').textContent = 'OFFLINE · retrying';
+      }
     }
+    scoutPanel();
     xNews();
-    worldNews();
-    // Refresh every minute.
-    setInterval(() => { worldNews(); xNews(); }, 60000);
+    // Refresh every minute; panels keep their content while refreshing (no blanking).
+    setInterval(() => { scoutPanel(); xNews(); }, 60000);
   }
 
 

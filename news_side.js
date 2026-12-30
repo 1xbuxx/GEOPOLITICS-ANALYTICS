@@ -1,5 +1,5 @@
 // News panels as vertical side panels, parallel with the LAYERS panels and the same size.
-// Each of Global theatres, World news and X news has a PULL button that pulls the panel aside,
+// Each of Global theatres, Scout and X news has a PULL button that pulls the panel aside,
 // and a side tab that brings it back. On phones the panels start pulled aside (globe first).
 (() => {
   'use strict';
@@ -7,7 +7,7 @@
   const isPhone = () => window.innerWidth <= 820;
   const PANELS = [
     ['theatres', 'bb-theatres', 'GLOBAL THEATRES'],
-    ['news', 'bb-news', 'WORLD NEWS'],
+    ['news', 'bb-news', 'SCOUT'],
     ['x', 'bb-x', 'X NEWS'],
   ];
   function start() {

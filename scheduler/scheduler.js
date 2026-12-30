@@ -349,6 +349,32 @@ async function refreshNews(env, log) {
   const a = buildAnalysis(b.news, prevA);
   await env.OSINT_DATA.put('analysis', wrap('analysis', a));
   log.analysis = `updated ${a.items.length} tagged headlines, ${a.headlines_scanned} scanned`;
+  // Scout is no longer a gap: the live place signals from this same wire are the scout
+  // deltas, refreshed on the same schedule (was: empty stale_gap copy, no schedule).
+  const scout = {
+    ok: true,
+    data_state: a.data_state || 'live_feed',
+    last_observed_at: a.fetched_at,
+    fetched_at: a.fetched_at,
+    age_s: 0,
+    note: 'Live scout signals computed from the current news wire (reporting cadence, media amplification, sentiment shifts).',
+    inbox_errors: [],
+    items: (a.place_signals || []).map((x, n) => ({
+      delta_id: `scout-${n}-${String(x.place || '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+      domain: 'news_wire',
+      layer: x.lens || 'behavioralist',
+      title: `${x.place}: ${x.tag} — ${x.detail || ''}`,
+      label: x.status || 'live signal',
+      data_state: a.data_state || 'live_feed',
+      observed_at: a.fetched_at,
+      modalities: ['text_media'],
+      theory_tags: [x.lens].filter(Boolean),
+      place: x.place, tag: x.tag, detail: x.detail, headlines: x.headlines || [],
+    })),
+    scheduler: 'cloudflare-cron',
+  };
+  await env.OSINT_DATA.put('scout', wrap('scout', scout));
+  log.scout = `updated ${scout.items.length} live scout signals`;
 }
 
 

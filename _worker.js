@@ -8,6 +8,7 @@ const KEYS = {
   '/runtime_data/offline/aircraft_mil.js': 'aircraft_mil',
   '/runtime_data/offline/news.js': 'news',
   '/runtime_data/offline/analysis.js': 'analysis',
+  '/runtime_data/offline/scout.js': 'scout',
 };
 const BUNDLE_PATH = '/runtime_data/scheduled/bundle.json';
 

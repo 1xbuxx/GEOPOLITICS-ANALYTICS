@@ -982,8 +982,13 @@
       });
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const json = await resp.json();
-      const articles = Array.isArray(json?.articles) ? json.articles : [];
-      if (!articles.length) throw new Error('No articles returned');
+      const rawArticles = Array.isArray(json?.articles) ? json.articles : [];
+      // No repeats: drop wire items already shown in the Signal Chain above, and
+      // duplicates inside the wire itself. One story appears once on the screen.
+      const normT = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 72);
+      const shown = new Set([...document.querySelectorAll('#feed .etxt a')].map((a) => normT(a.textContent)));
+      const articles = rawArticles.filter((a) => { const k = normT(a.title); if (!k || shown.has(k)) return false; shown.add(k); return true; });
+      if (!articles.length) throw new Error('No new articles beyond the Signal Chain');
 
       setWireStatus('LIVE', 'live');
       document.getElementById('wire-source').textContent = 'Source: GDELT DOC 2.0';

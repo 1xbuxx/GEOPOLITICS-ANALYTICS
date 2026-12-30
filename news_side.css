@@ -158,3 +158,12 @@
   body.alliance-mode #bb-news.ns-fixed-left, body.alliance-mode #ns-tab-news.ns-fixed-left { display: none !important; }
   #ns-tab-news.ns-fixed-left { position: fixed; bottom: 44px; z-index: 27; }
 }
+
+/* Live panels (30 Dec 2026): new stories/signals pop in; scout + trending identity. */
+@keyframes bb-pop { 0% { opacity: 0; transform: translateY(-6px); background: rgba(56,189,248,.22); } 100% { opacity: 1; transform: none; background: transparent; } }
+.bb-new { animation: bb-pop .9s ease-out; }
+.bb-newtag { color: #0b0c0e; background: #38bdf8; border-radius: 2px; padding: 0 4px; font: 700 8px var(--mono, monospace); letter-spacing: .08em; vertical-align: 1px; }
+.scout-place { color: #7dd3fc; font-weight: 700; letter-spacing: .06em; }
+.scout-tag { color: #fbbf24; font: 600 9px var(--mono, monospace); letter-spacing: .08em; text-transform: uppercase; }
+.trend-rank { display: inline-block; min-width: 16px; text-align: center; color: #0b0c0e; background: #7dd3fc; border-radius: 2px; font: 700 9px var(--mono, monospace); padding: 1px 2px; }
+#bb-x .bb-head > span:first-child { color: #e6edf5; }
