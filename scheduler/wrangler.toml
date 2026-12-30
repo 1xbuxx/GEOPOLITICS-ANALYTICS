@@ -1,0 +1,14 @@
+name = "project-osint-scheduler"
+main = "scheduler.js"
+compatibility_date = "2026-12-23"
+workers_dev = false
+preview_urls = false
+
+# Every 15 minutes: 96 runs/day, 4 KV writes/run (3 copies + status) = 384 writes/day,
+# under the Workers Free limit of 1,000 KV writes/day.
+[triggers]
+crons = ["*/15 * * * *"]
+
+[[kv_namespaces]]
+binding = "OSINT_DATA"
+id = "ffe3dfbf6aee4d309be59662bfb49ca6"

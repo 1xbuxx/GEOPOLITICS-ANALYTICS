@@ -1,0 +1,160 @@
+/* News panels moved out of the bottom band into vertical side panels, parallel with the LAYERS panels and the same size. */
+.ns-pull { background: rgba(10,14,22,.85); border: 1px solid var(--border, #2a3444); color: var(--text, #e6edf5); cursor: pointer; font: 600 9px var(--mono, monospace); letter-spacing: .1em; padding: 2px 7px; border-radius: 3px; white-space: nowrap; }
+.ns-pull:hover { border-color: #38bdf8; color: #fff; }
+
+@media (min-width: 821px) {
+  /* No bottom band any more: the globe uses the full height. */
+  body.desk-band #bottom-band { top: 0; bottom: 0; height: auto; left: 0 !important; right: 0; display: block; padding: 0; gap: 0; background: none; border: none; pointer-events: none; }
+  body.desk-band #ctr .mbdg { bottom: 8px; }
+  body.desk-band #xb-panel { top: 44px; bottom: auto; height: auto; max-height: calc(100% - 60px); }
+
+  /* Layer panels: same width as before (250px), full height beside the globe. */
+  body.desk-band #lp, body.desk-band #lp-right { top: 8px; bottom: 8px; max-height: none; height: auto; }
+
+  /* The three news panels: same width, same top and bottom as the layer panels, same panel style. */
+  body.desk-band #bottom-band .bb-col { position: absolute; top: 8px; bottom: 8px; width: 250px; pointer-events: auto; transition: transform .22s ease; }
+  body.desk-band #bb-theatres { left: 266px; }
+  body.desk-band #bb-x { right: 266px; }
+  body.desk-band #bb-news { right: 524px; }
+  body.desk-band #bottom-band.tz-pushed #bb-theatres { display: flex; }
+  body.desk-band #bottom-band .bb-head { flex-wrap: nowrap; }
+  body.desk-band #bottom-band .bb-head .bb-meta { min-width: 0; }
+
+  /* Pushed aside: each panel slides out past its own side, leaving only its pull-back tab. */
+  body.desk-band #bb-theatres.ns-off { transform: translateX(calc(-100% - 266px - 8px)); visibility: hidden; }
+  body.desk-band #bb-x.ns-off, body.desk-band #bb-news.ns-off { transform: translateX(calc(100% + 700px)); }
+
+  /* Pull-back tabs */
+  .ns-tab { position: absolute; z-index: 12; pointer-events: auto; padding: 10px 5px; writing-mode: vertical-rl; border-radius: 0 4px 4px 0; font-size: 9px; letter-spacing: .12em; }
+  .ns-tab[hidden] { display: none; }
+  #ns-tab-theatres { left: 280px; top: 40%; }
+  #ns-tab-x, #ns-tab-news { right: 258px; transform: rotate(180deg); border-radius: 0 4px 4px 0; }
+  #ns-tab-x { top: 30%; }
+  #ns-tab-news { top: 52%; }
+}
+
+@media (max-width: 820px) {
+  /* Phone: no bottom band. News panels are vertical side panels in the layers style, opened one at a time from small side tabs. */
+  #bottom-band.ns-phone { position: absolute; inset: 0; display: block !important; padding: 0; background: none; border: none; pointer-events: none; z-index: 30; }
+  #bottom-band.ns-phone .bb-col { position: absolute; top: 8px; bottom: 8px; width: min(250px, calc(100vw - 64px)); display: none; pointer-events: auto; border: 1px solid var(--border, #2a3444); background: rgba(10,14,22,.95); }
+  #bottom-band.ns-phone .bb-col.ns-open { display: flex; flex-direction: column; }
+  #bottom-band.ns-phone #bb-theatres, #bottom-band.ns-phone #bb-news { left: 8px; }
+  #bottom-band.ns-phone #bb-x { right: 8px; }
+  #bottom-band.ns-phone .bb-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 8px; font: 600 10px var(--mono, monospace); letter-spacing: .1em; color: #7dd3fc; border-bottom: 1px solid var(--border, #2a3444); }
+  #bottom-band.ns-phone .bb-meta { display: none; }
+  #bottom-band.ns-phone .bb-body { overflow-y: auto; min-height: 0; padding: 4px 8px; font-size: 11px; }
+  #bottom-band.ns-phone .bb-item { padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,.05); line-height: 1.3; }
+  #bottom-band.ns-phone .bb-item a { color: #e6edf5; text-decoration: none; }
+  #bottom-band.ns-phone .bb-item small { display: block; color: #8f9ba4; font-size: 9px; }
+  #bottom-band.ns-phone .bb-note { color: #fbbf24; font-size: 9px; padding: 2px 0 4px; }
+  #bottom-band.ns-phone #bb-tz-reopen { display: none !important; }
+  #bottom-band.ns-phone .bb-head #box-briefing { position: static; transform: none; margin-left: auto; }
+  .ns-tab { position: absolute; z-index: 31; pointer-events: auto; padding: 8px 4px; writing-mode: vertical-rl; font-size: 9px; letter-spacing: .1em; }
+  .ns-tab[hidden] { display: none; }
+  #ns-tab-theatres { left: 0; top: 22%; }
+  #ns-tab-news { left: 0; top: 60%; }
+  #ns-tab-x { right: 0; top: 60%; transform: rotate(180deg); }
+  body.alliance-mode .ns-tab { display: none !important; }
+}
+
+/* Start state: news panels pulled aside, so the globe stays clear. Side tabs pull them back. */
+@media (min-width: 821px) {
+  body.desk-band #bottom-band:not([data-ns-ready]) .bb-col { visibility: hidden; }
+}
+
+/* Make the pull-back tabs easy to see */
+.ns-tab { background: rgba(6,11,18,.95) !important; border: 1px solid #38bdf8 !important; color: #7dd3fc !important; font-weight: 700 !important; }
+@media (min-width: 821px) {
+  body.desk-band #bottom-band .bb-head > span:first-child { white-space: nowrap; }
+  body.desk-band #bottom-band .bb-head { gap: 4px; padding: 4px 6px; }
+}
+
+/* ===== Short news layout (Olajide, 23 Dec): short panels ~30% of screen height,
+   Global theatres UNDER the Signal Chain (left column), World news + X news UNDER LAYERS · MORE (right).
+   Middle of the globe stays clear. Headlines scroll upward inside each short panel. ===== */
+@media (min-width: 821px) {
+  body.desk-band #lp, body.desk-band #lp-right { top: 8px; bottom: auto; height: auto; max-height: calc(70% - 16px); }
+  body.desk-band #bottom-band { position: absolute; top: 0; bottom: 0; height: auto; left: 0 !important; right: 0; display: block; padding: 0; background: none; border: none; pointer-events: none; z-index: 13; }
+  body.desk-band #bottom-band .bb-col { position: absolute; top: auto; width: auto; height: calc(30% - 12px); bottom: 6px; display: flex; flex-direction: column; pointer-events: auto; transform: none; visibility: visible; transition: transform .25s ease, opacity .25s ease; border: 1px solid var(--border, #2a3444); background: rgba(10,14,22,.94); overflow: hidden; }
+  /* Left: directly under the Signal Chain, same width as the Signal Chain column. */
+  body.desk-band #bottom-band #bb-theatres { left: calc(-1 * var(--left-w, 252px)); right: auto; width: var(--left-w, 252px); }
+  #root.left-collapsed body.desk-band #bottom-band #bb-theatres { left: 0; width: 252px; }
+  /* Right: directly under LAYERS · MORE, same width; World news and X news stacked, together ~30% of the height. */
+  body.desk-band #bottom-band #bb-news { right: 8px; left: auto; width: 250px; height: calc(15% - 8px); bottom: calc(15% + 1px); }
+  body.desk-band #bottom-band #bb-x { right: 8px; left: auto; width: 250px; height: calc(15% - 8px); bottom: 6px; }
+  /* Pulled aside: slides down out of view; its small tab stays to bring it back. */
+  body.desk-band #bottom-band .bb-col.ns-off { transform: translateY(calc(100% + 12px)); visibility: hidden; opacity: 0; }
+  body.desk-band #bottom-band .bb-head { padding: 3px 6px; }
+  body.desk-band #bottom-band .bb-head .bb-meta { display: none; }
+  body.desk-band #bottom-band .bb-body { font-size: 10.5px; }
+  .ns-tab { position: absolute; z-index: 14; pointer-events: auto; writing-mode: horizontal-tb; transform: none !important; padding: 3px 7px; border-radius: 4px 4px 0 0; font-size: 9px; }
+  #ns-tab-theatres { left: calc(-1 * var(--left-w, 252px) + 6px); top: auto; bottom: 4px; }
+  #root.left-collapsed #ns-tab-theatres { left: 6px; }
+  #ns-tab-news { right: 130px; left: auto; top: auto; bottom: 4px; }
+  #ns-tab-x { right: 8px; left: auto; top: auto; bottom: 4px; }
+  body.desk-band #ctr .mbdg { bottom: calc(30% + 8px); }
+}
+@media (max-width: 820px) {
+  /* Phone: short panels at the bottom, left under the Signal Chain side, right under the layers side. */
+  #bottom-band.ns-phone { position: absolute; inset: 0; display: block !important; padding: 0; background: none; border: none; pointer-events: none; z-index: 30; }
+  #bottom-band.ns-phone .bb-col { position: absolute; top: auto; bottom: 4px; height: 30%; width: calc(50% - 12px); display: none; pointer-events: auto; }
+  #bottom-band.ns-phone .bb-col.ns-open { display: flex; flex-direction: column; }
+  #bottom-band.ns-phone #bb-theatres { left: 4px; right: auto; }
+  #bottom-band.ns-phone #bb-news, #bottom-band.ns-phone #bb-x { right: 4px; left: auto; }
+  #bottom-band.ns-phone #bb-news.ns-open { bottom: calc(15% + 4px); height: calc(15% - 2px); }
+  #bottom-band.ns-phone #bb-x.ns-open { height: calc(15% - 2px); }
+  #bottom-band.ns-phone #bb-news.ns-open:not(.ns-pair) , #bottom-band.ns-phone #bb-x.ns-open { }
+  .ns-tab { writing-mode: horizontal-tb; transform: none !important; padding: 3px 6px; font-size: 8.5px; z-index: 31; }
+  #ns-tab-theatres { left: 4px; top: auto; bottom: 4px; }
+  #ns-tab-news { left: auto; right: 70px; top: auto; bottom: 4px; }
+  #ns-tab-x { right: 4px; top: auto; bottom: 4px; }
+}
+/* Upward-scrolling headline track */
+.bb-body.ns-scroll { overflow: hidden !important; position: relative; }
+.bb-body.ns-scroll .ns-track { will-change: transform; }
+.bb-body.ns-scroll:hover .ns-track, .bb-body.ns-scroll.ns-hold .ns-track { animation-play-state: paused !important; }
+@keyframes ns-up { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+
+@media (max-width: 820px) {
+  #bottom-band.ns-phone #bb-news.ns-open:not(.ns-pair) { bottom: 4px; height: 30%; }
+}
+/* The short panels are flex columns: let the headline body fill the space under the header. */
+#bottom-band .bb-col > .bb-body { flex: 1 1 auto; min-height: 0; }
+#bb-theatres-body > .ns-track > #tz-list { height: auto; max-height: none; overflow: visible; }
+
+/* ===== CORRECTION (Olajide): WORLD NEWS in the left short panel under the Signal Chain;
+   X NEWS on the right under LAYERS · MORE, filling the whole short ~30% space. Global theatres short panel hidden. ===== */
+@media (min-width: 821px) {
+  body.desk-band #bottom-band #bb-theatres, #ns-tab-theatres { display: none !important; }
+  body.desk-band #bottom-band #bb-news { left: calc(-1 * var(--left-w, 252px)); right: auto; width: var(--left-w, 252px); height: calc(30% - 12px); bottom: 6px; }
+  #root.left-collapsed body.desk-band #bottom-band #bb-news { left: 0; width: 252px; }
+  body.desk-band #bottom-band #bb-x { right: 8px; left: auto; width: 250px; height: calc(30% - 12px); bottom: 6px; }
+  #ns-tab-news { left: calc(-1 * var(--left-w, 252px) + 6px); right: auto; top: auto; bottom: 4px; }
+  #root.left-collapsed #ns-tab-news { left: 6px; }
+  #ns-tab-x { right: 8px; left: auto; top: auto; bottom: 4px; }
+}
+@media (max-width: 820px) {
+  #bottom-band.ns-phone #bb-theatres, #ns-tab-theatres { display: none !important; }
+  #bottom-band.ns-phone #bb-news { left: 4px; right: auto; }
+  #bottom-band.ns-phone #bb-news.ns-open { bottom: 4px; height: 30%; }
+  #bottom-band.ns-phone #bb-x { right: 4px; left: auto; }
+  #bottom-band.ns-phone #bb-x.ns-open { bottom: 4px; height: 30%; }
+  #ns-tab-news { left: 4px; right: auto; top: auto; bottom: 4px; }
+  #ns-tab-x { right: 4px; left: auto; top: auto; bottom: 4px; }
+}
+
+
+/* Desktop World news panel under the Signal Chain: fixed on <body> because #ctr clips its left side. */
+@media (min-width: 821px) {
+  body.desk-band #bb-news.ns-fixed-left { position: fixed; top: auto; bottom: 48px; right: auto; height: calc(30vh - 12px); z-index: 26; display: flex; flex-direction: column; border: 1px solid var(--border, #2a3444); background: rgba(10,14,22,.94); overflow: hidden; transition: transform .25s ease, opacity .25s ease; }
+  body.desk-band #bb-news.ns-fixed-left > .bb-body { flex: 1 1 auto; min-height: 0; }
+  body.desk-band #bb-news.ns-fixed-left .bb-head { display: flex; justify-content: space-between; align-items: center; gap: 4px; padding: 3px 6px; font: 600 10px var(--mono, monospace); letter-spacing: .12em; color: #7dd3fc; border-bottom: 1px solid var(--border, #2a3444); }
+  body.desk-band #bb-news.ns-fixed-left .bb-meta { display: none; }
+  body.desk-band #bb-news.ns-fixed-left .bb-body { padding: 4px 8px; font-size: 10.5px; }
+  body.desk-band #bb-news.ns-fixed-left .bb-item { padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,.05); line-height: 1.3; }
+  body.desk-band #bb-news.ns-fixed-left .bb-item a { color: #e6edf5; text-decoration: none; }
+  body.desk-band #bb-news.ns-fixed-left .bb-item small { display: block; color: #8f9ba4; font-size: 9px; }
+  body.desk-band #bb-news.ns-fixed-left.ns-off { transform: translateY(calc(100% + 60px)); visibility: hidden !important; opacity: 0; }
+  body.alliance-mode #bb-news.ns-fixed-left, body.alliance-mode #ns-tab-news.ns-fixed-left { display: none !important; }
+  #ns-tab-news.ns-fixed-left { position: fixed; bottom: 44px; z-index: 27; }
+}

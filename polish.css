@@ -1,0 +1,182 @@
+/* Polish pass (Dec 2026): intelligence-console restyle, side-by-side layers, collapse controls, satellite card, conflict zones. */
+:root{
+  --bg:#0A0A0B; --bg2:#0f1012; --bg3:#141619;
+  --panel:rgba(12,13,15,.94);
+  --border:#23272b; --border-hi:#343a40;
+  --g:#00FF41; --g2:#00b32e;
+  --r:#FF073A;
+  --a:#ffb020; --t:#35d0ff; --p:#a78bfa; --o:#ff7a1a;
+  --text:#d6dde3; --dim:#7d8a94; --dark:#4b565e;
+  --sans:'IBM Plex Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --mono:'IBM Plex Mono','Share Tech Mono',ui-monospace,Menlo,Consolas,monospace;
+  --left-w:272px;
+}
+html,body{background:var(--bg);font-family:var(--sans);font-size:12.5px;color:var(--text)}
+body::before{opacity:.35}
+.logo,.fp-title,.tvh,.ph-t,.modal-head,#brand-title{font-family:var(--sans)!important;font-weight:600;letter-spacing:.12em}
+.logo{font-size:15px;letter-spacing:.18em}
+.logo-sub{font-family:var(--mono);letter-spacing:.14em;color:var(--dim)}
+.fp-title{font-size:10px;color:#e8eef2}
+.tbox,.lr,.lmeta,.dstate,.ets,.etag,.tzv,#utc,.mini-btn,.sbtn,input,select,.wire-meta,.hud-src,.pd,.ps,.pt,.mbdg,.si,.sv{font-family:var(--mono)}
+.etxt,.ntxt,.feed,.ev{font-family:var(--sans)}
+.etxt{font-size:12px;line-height:1.38}
+.tbox{background:#0e0f11;border-color:var(--border-hi);border-radius:3px;font-size:10px;letter-spacing:.05em;color:#c9d3da}
+button.tbox:hover,.tbox.on{background:#0b1a10;color:var(--g);border-color:var(--g2)}
+.float-panel{background:var(--panel);border:1px solid var(--border-hi);border-radius:4px;box-shadow:0 6px 22px rgba(0,0,0,.45)}
+.fp-head{padding-bottom:5px;border-bottom:1px solid var(--border);cursor:default}
+.fp-tools{display:flex;gap:4px;align-items:center;margin-left:auto}
+.fp-btn{background:transparent;border:1px solid var(--border-hi);color:var(--dim);font:600 10px var(--mono);line-height:1;padding:2px 6px;border-radius:3px;cursor:pointer}
+.fp-btn:hover{color:var(--g);border-color:var(--g2)}
+.ph{border-bottom:1px solid var(--border)}
+.ph-t{font-size:11px}
+.lsec{font-family:var(--sans);font-weight:600;font-size:9px;letter-spacing:.14em;color:#8f9ba4;margin:8px 0 4px}
+.lr{padding:2px 2px;border-radius:3px;font-size:11px}
+.lr:hover{background:rgba(255,255,255,.04)}
+.ll{font-family:var(--sans);font-size:11.5px}
+.lc{border-radius:2px}
+.lc.on{background:var(--g);border-color:var(--g);box-shadow:0 0 6px rgba(0,255,65,.45)}
+.dstate{border-radius:2px;font-size:8px;padding:0 3px}
+#left{background:#0b0c0e}
+.filter-select,input[type=search],select{background:#0e0f11;border-color:var(--border-hi);color:var(--text)}
+
+/* Layers panel: two columns side by side, still on the left of the map */
+#lp{left:8px;top:8px;width:452px;max-height:calc(100% - 16px);overflow-y:auto;padding:8px 10px}
+#lp .fp-body{margin-top:6px}
+#lp .lp-cols{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;align-items:start}
+#lp .lp-col{min-width:0}
+#lp .lp-col .lsec:first-child{margin-top:0;padding-top:0;border-top:none}
+#lp.collapsed{width:auto}
+#lp.collapsed .fp-head{border-bottom:none;padding-bottom:0}
+#lp.collapsed .fp-title{margin-right:10px}
+.lp-reopen{position:absolute;left:8px;top:8px;z-index:12;height:28px}
+#left .ph .fp-btn{margin-left:4px}
+.edge-toggle{width:18px;background:#0e0f11}
+
+/* Theatre panel (right) */
+#tz{right:8px;bottom:104px;width:330px;max-height:calc(100% - 170px);display:flex;flex-direction:column;padding:8px 10px}
+#tz .fp-body{overflow-y:auto;min-height:0}
+.th-tabs{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0 4px}
+.th-tab{background:#0e0f11;border:1px solid var(--border-hi);color:#aeb9c1;font:500 9.5px var(--mono);padding:2px 6px;border-radius:3px;cursor:pointer}
+.th-tab.on{color:var(--g);border-color:var(--g2);background:#0b1a10}
+.th-meta{display:flex;justify-content:space-between;gap:6px;font:9px var(--mono);color:var(--dim);margin-bottom:4px}
+.th-item{padding:5px 0;border-top:1px solid var(--border)}
+.th-item a{color:#dfe6ea;text-decoration:none;font:12px/1.35 var(--sans)}
+.th-item a:hover{color:var(--g)}
+.th-src{font:9px var(--mono);color:var(--dim);margin-top:2px;display:flex;gap:6px;align-items:center}
+.th-clocks{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;margin-top:6px;padding-top:6px;border-top:1px solid var(--border)}
+.th-clocks .tzr{font-size:10px;margin:0}
+
+/* Map popups */
+.mapboxgl-popup-content{background:rgba(12,13,15,.97)!important;border:1px solid var(--border-hi)!important;border-radius:5px!important;font-family:var(--sans)!important;font-size:12px!important;padding:10px 12px!important}
+.pt{font-family:var(--sans);font-size:13px}
+.pd{font-family:var(--sans);font-size:11.5px;line-height:1.5}
+.ps{font-family:var(--mono);font-size:9.5px}
+
+/* Conflict zones brief */
+.cz{width:330px;max-width:330px}
+.cz-kicker{font:600 9px var(--mono);letter-spacing:.14em;color:var(--r);text-transform:uppercase}
+.cz-title{font:600 15px/1.25 var(--sans);color:#f1f5f7;margin:3px 0 2px;padding-right:18px}
+.cz-sub{font:10px var(--mono);color:var(--dim);margin-bottom:8px}
+.cz-grid{display:grid;grid-template-columns:92px 1fr;gap:5px 10px;font-size:11.5px;line-height:1.4}
+.cz-grid dt{font:600 9px var(--mono);letter-spacing:.08em;color:#8f9ba4;text-transform:uppercase;padding-top:2px}
+.cz-grid dd{margin:0;color:#dbe2e7}
+.cz-foot{margin-top:8px;padding-top:6px;border-top:1px solid var(--border);font:9.5px/1.45 var(--mono);color:var(--dim)}
+.cz-foot a{color:var(--t)}
+.cz-recent{margin:4px 0 0;padding-left:14px}
+.cz-recent li{margin:2px 0}
+.cz-tip .mapboxgl-popup-content{padding:8px 10px!important;border-color:rgba(255,7,58,.55)!important}
+.cz-tip .cz{width:280px}
+
+/* Satellite card */
+.sat-card .mapboxgl-popup-content{width:372px;max-width:372px!important;padding:0!important;border-color:#2b4a5e!important;overflow:hidden}
+.sat-card .mapboxgl-popup-close-button{font-size:18px;color:#9fb3bf!important;right:6px;top:4px;z-index:2}
+.sc-head{padding:12px 34px 10px 14px;background:linear-gradient(180deg,#0f1a22,#0c0d0f);border-bottom:1px solid #1f3442}
+.sc-kicker{font:600 9px var(--mono);letter-spacing:.16em;color:#6f8a99;text-transform:uppercase}
+.sc-name{display:flex;align-items:center;gap:8px;font:600 18px/1.2 var(--sans);color:#35d0ff;margin-top:3px;letter-spacing:.01em}
+.sc-name svg{flex:none}
+.sc-badges{display:flex;gap:6px;align-items:center;margin-top:6px;flex-wrap:wrap}
+.sc-chip{font:500 9.5px var(--mono);color:#b9c7cf;border:1px solid #2b4a5e;border-radius:3px;padding:1px 5px}
+.sc-sensor{padding:8px 14px;font:500 12px var(--mono);color:#e6eef2;border-bottom:1px solid var(--border);background:#0d1114}
+.sc-sensor b{color:#35d0ff;font-weight:600}
+.sc-preview{display:block;width:100%;height:150px;object-fit:cover;border-bottom:1px solid var(--border);background:#05070b}
+.sc-preview-cap{font:9px var(--mono);color:var(--dim);padding:3px 14px 0}
+.sc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;padding:12px 14px}
+.sc-f{min-width:0}
+.sc-f.wide{grid-column:1 / -1}
+.sc-k{font:600 8.5px var(--mono);letter-spacing:.12em;color:#7d8a94;text-transform:uppercase}
+.sc-v{font:500 12.5px/1.35 var(--sans);color:#e3eaee;margin-top:1px;overflow-wrap:anywhere}
+.sc-v.mono{font-family:var(--mono);font-size:12px}
+.sc-foot{padding:7px 14px 10px;border-top:1px solid var(--border);font:9.5px/1.45 var(--mono);color:var(--dim)}
+
+/* Hover tooltip for satellites */
+.sat-tip .mapboxgl-popup-content{padding:6px 9px!important;font-size:11px!important}
+
+/* Place search */
+#place-search{position:absolute;top:calc(var(--top-h, 50px) + 10px);left:50%;transform:translateX(-50%);z-index:30;width:290px;font-family:var(--sans)}
+#place-search .ps-row{display:flex;align-items:center;gap:6px;background:rgba(10,10,11,.92);border:1px solid #2a2f33;border-radius:5px;padding:4px 8px;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+#place-search .ps-row:focus-within{border-color:var(--g)}
+#place-search .ps-ico{color:var(--g);font-size:15px;line-height:1}
+#ps-input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#e6eef2;font:500 12px var(--sans)}
+#ps-input::placeholder{color:#7d8a94}
+#ps-input::-webkit-search-cancel-button{display:none}
+#ps-clear{background:none;border:0;color:#9fb3bf;cursor:pointer;font-size:11px;padding:0 2px}
+#ps-results{list-style:none;margin:4px 0 0;padding:3px;background:rgba(10,10,11,.97);border:1px solid #2a2f33;border-radius:5px;max-height:280px;overflow:auto;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+#ps-results li{display:flex;justify-content:space-between;gap:10px;padding:5px 7px;border-radius:3px;cursor:pointer;font-size:12px;color:#e3eaee}
+#ps-results li.on,#ps-results li:hover{background:#0f2417}
+#ps-results li.ps-none{color:#8f9ba4;cursor:default;font-size:11px}
+#ps-results .ps-kind{font:500 9.5px var(--mono);color:#8f9ba4;white-space:nowrap;align-self:center;max-width:130px;overflow:hidden;text-overflow:ellipsis}
+
+/* Global theatres: push-aside button and restore tab */
+.tz-push{background:rgba(10,14,22,.85);border:1px solid var(--border,#2a3444);color:var(--text,#e6edf5);cursor:pointer;font:600 9px var(--mono,monospace);letter-spacing:.1em;padding:2px 7px;border-radius:3px}
+.tz-push:hover{border-color:#38bdf8;color:#fff}
+#tz-open.tz-restore{position:absolute;right:0;bottom:150px;z-index:12;height:auto;padding:10px 5px;writing-mode:vertical-rl;transform:rotate(180deg);border-radius:0 4px 4px 0;font-size:9px;letter-spacing:.12em}
+
+/* Desktop: layers split left/right over the top ~70%, bottom ~30% band for Global theatres and news */
+@media (min-width: 821px) {
+  body.desk-band #lp { top: 8px; width: 250px; max-height: calc(70% - 16px); overflow-y: auto; }
+  body.desk-band #lp-right { position: absolute; right: 8px; top: 8px; width: 250px; max-height: calc(70% - 16px); overflow-y: auto; z-index: 12; padding: 8px 10px; }
+  body.desk-band #tz, body.desk-band #tz-open { display: none !important; }
+  #bottom-band { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; z-index: 11; display: none; gap: 8px; padding: 6px 8px; box-sizing: border-box; background: rgba(6,8,12,.92); border-top: 1px solid var(--border, #2a3444); }
+  body.desk-band #bottom-band { display: flex; }
+  #bottom-band .bb-col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; border: 1px solid var(--border, #2a3444); background: rgba(10,14,22,.9); }
+  #bottom-band .bb-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 8px; font: 600 10px var(--mono, monospace); letter-spacing: .12em; color: #7dd3fc; border-bottom: 1px solid var(--border, #2a3444); }
+  #bottom-band .bb-meta { font-weight: 400; letter-spacing: 0; color: #8f9ba4; font-size: 9px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #bottom-band .bb-body { overflow-y: auto; min-height: 0; padding: 4px 8px; font-size: 11px; }
+  #bottom-band .bb-item { padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,.05); line-height: 1.3; }
+  #bottom-band .bb-item a { color: #e6edf5; text-decoration: none; }
+  #bottom-band .bb-item small { display: block; color: #8f9ba4; font-size: 9px; }
+  #bottom-band .bb-note { color: #fbbf24; font-size: 9px; padding: 2px 0 4px; }
+  #bottom-band.tz-pushed #bb-theatres { display: none; }
+  #bb-tz-reopen { position: absolute; left: 8px; bottom: 6px; z-index: 12; }
+  body.desk-band #ctr .mbdg { bottom: calc(30% + 8px); }
+  body.desk-band #bb-news .bb-head #box-briefing { position: static; transform: none; height: 20px; padding: 0 8px; margin-left: auto; flex: none; z-index: auto; font-size: 10px; box-shadow: none; }
+  body.desk-band #bb-news .bb-head #box-briefing.on { display: inline-flex; border-color: var(--g2, #38bdf8); }
+  body.desk-band #bb-news .bb-head .bb-meta { flex: 0 1 auto; }
+}
+@media (max-width: 820px) {
+  #bottom-band, #lp-right { display: none !important; }
+}
+
+/* Desktop 70/30 layout: side panels (Signal Chain, layers) stay in the top 70%; the bottom 30% news band spans the full width. */
+@media (min-width: 821px) {
+  body.desk-band #left { align-self: start; height: 70%; max-height: 70%; overflow: hidden; }
+  body.desk-band #right { align-self: start; height: 70%; max-height: 70%; }
+  body.desk-band #bottom-band { left: calc(-1 * var(--left-w, 272px)); }
+  #root.left-collapsed body.desk-band #bottom-band { left: 0; }
+  /* The live news reading panel opens inside the bottom news band, so the globe stays visible. */
+  body.desk-band #xb-panel { top: auto; bottom: 0; left: 0; right: 0; transform: none; width: auto; height: 30%; max-height: 30%; border-radius: 0; }
+  body.desk-band #xb-panel .xb-head { padding: 6px 14px 4px; }
+  body.desk-band #xb-panel .xb-title { font-size: 14px; }
+}
+/* Analysis lenses live in their own panel, separate from the layers list */
+#an .lsec { margin-top: 4px; }
+#an #analysis-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 6px; padding-bottom: 4px; border-bottom: 1px solid var(--border, #23272b); }
+#btn-analysis.on { background: #0b1a10; color: var(--g); border-color: var(--g2); }
+@media (min-width: 821px) {
+  body.desk-band #an { top: 44px; max-height: calc(70% - 60px); }
+}
+
+/* Analysis panel sits beside the right layers panel, not on top of it */
+@media (min-width: 821px) {
+  body.desk-band #an { right: 266px; }
+}

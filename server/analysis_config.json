@@ -1,0 +1,216 @@
+{
+ "version": 1,
+ "lenses": [
+  {
+   "id": "realist",
+   "label": "Realist",
+   "group": "IR theory",
+   "rules": [
+    {
+     "tag": "balance of power",
+     "pattern": "allian\\w*|rival\\w*|superpowers?|arms race|buildup|build-up|military aid|arms (?:sale|deal|package)"
+    },
+    {
+     "tag": "security dilemma",
+     "pattern": "rearm\\w*|mobili[sz]\\w*|war ?games?|drills?|exercises|missile tests?|nuclear"
+    },
+    {
+     "tag": "deterrence",
+     "pattern": "deter\\w*|retaliat\\w*|red lines?|countermeasures|warns? (?:iran|russia|china|israel|ukraine|taiwan|north korea|the us|nato)|threaten\\w* to (?:strike|attack|retaliate|invade)"
+    },
+    {
+     "tag": "chokepoint",
+     "pattern": "hormuz|bab[- ]el[- ]mandeb|suez|malacca|bosphorus|taiwan strait|red sea|panama canal|blockade|shipping"
+    }
+   ]
+  },
+  {
+   "id": "idealist",
+   "label": "Idealist",
+   "group": "IR theory",
+   "rules": [
+    {
+     "tag": "institutions",
+     "pattern": "united nations|UN|security council|IMF|world bank|OPEC|african union|ECOWAS|ASEAN|G7|G20"
+    },
+    {
+     "tag": "international law",
+     "pattern": "international law|ICC|ICJ|court|tribunal|war crimes?|genocide|treaty|convention|ruling"
+    },
+    {
+     "tag": "diplomacy",
+     "pattern": "talks|negotiat\\w*|ceasefire|truce|peace|summit|envoys?|diplomat\\w*|mediat\\w*|accord"
+    },
+    {
+     "tag": "blocs (NATO/EU/BRICS)",
+     "pattern": "NATO|EU|european union|BRICS"
+    }
+   ]
+  },
+  {
+   "id": "historical",
+   "label": "Historical",
+   "group": "Political science approach",
+   "rules": [
+    {
+     "tag": "precedent",
+     "pattern": "since (?:19|20)\\d\\d|first time|anniversary|decades?|historic|cold war|world war"
+    },
+    {
+     "tag": "treaty / embargo timeline",
+     "pattern": "treaty|embargo|sanctions?|expir\\w*|extends?|renew\\w*|withdraw\\w* from|deadline"
+    },
+    {
+     "tag": "state succession",
+     "pattern": "successor|succession|independence|secession|statehood|breakaway|interim government|transitional"
+    }
+   ]
+  },
+  {
+   "id": "behavioralist",
+   "label": "Behavioralist",
+   "group": "Political science approach",
+   "rules": [
+    {
+     "tag": "event pattern",
+     "pattern": "(?:air)?strikes?|attacks?|attacked|clash\\w*|raids?|shell\\w*|ambush\\w*|kidnap\\w*|protests?"
+    },
+    {
+     "tag": "escalation indicator",
+     "pattern": "escalat\\w*|offensive|invasion|mobili[sz]\\w*|evacuat\\w*|state of emergency|martial law|declares? war|surge\\w*"
+    }
+   ]
+  },
+  {
+   "id": "psychosphere",
+   "label": "Psychosphere",
+   "group": "Information environment",
+   "rules": [
+    {
+     "tag": "information operation",
+     "pattern": "disinformation|misinformation|propaganda|influence (?:campaign|operation)|fake (?:news|video|images?)|deepfakes?|hack\\w*|cyber\\w*|censor\\w*|internet (?:blackout|shutdown)"
+    },
+    {
+     "tag": "framing shift",
+     "pattern": "rebrand\\w*|redefin\\w*|reframes?|now calls?|u-turn|reverses?|backtracks?|softens?|hardens?"
+    },
+    {
+     "tag": "elite rhetoric",
+     "pattern": "vows?|warns?|threatens?|condemns?|slams?|accuses?|denounces?|claims?|blames?"
+    },
+    {
+     "tag": "public rhetoric",
+     "pattern": "protests?|protesters|rall(?:y|ies)|boycotts?|outrage|unrest|riots?"
+    }
+   ]
+  }
+ ],
+ "sentiment": {
+  "negative": "kill\\w*|dead|deaths?|crisis|fear\\w*|attack\\w*|war|strikes?|threat\\w*|collapse\\w*|massacre|famine|violence|bomb\\w*",
+  "rule": "Share of headlines per place using negative wording: last 12 h vs prior 36 h; flagged when it rises by 34 points or more with at least 3 headlines in each window."
+ },
+ "actors_reviewed_at": "2026-12-22",
+ "actors_note": "Static editorial reference based on formal constitutional or self-described framing. Not derived from telemetry and not externally verified. Review before relying on it.",
+ "actors": [
+  {
+   "id": "usa",
+   "label": "United States",
+   "pattern": "U\\.S\\.|US|[Uu]nited [Ss]tates|[Ww]ashington|[Pp]entagon",
+   "governance_framing": "Federal presidential constitutional republic",
+   "ideological_posture": "Liberal-democratic constitutional framing",
+   "case_sensitive": true
+  },
+  {
+   "id": "chn",
+   "label": "China",
+   "pattern": "china|chinese|beijing",
+   "governance_framing": "One-party state led by the Communist Party of China",
+   "ideological_posture": "Self-described socialism with Chinese characteristics"
+  },
+  {
+   "id": "rus",
+   "label": "Russia",
+   "pattern": "russia|russian|kremlin|moscow",
+   "governance_framing": "Formally a federal semi-presidential republic; power concentrated in the presidency",
+   "ideological_posture": "Self-framed sovereigntist and conservative"
+  },
+  {
+   "id": "irn",
+   "label": "Iran",
+   "pattern": "iran|iranian|tehran",
+   "governance_framing": "Islamic republic with a Supreme Leader and elected institutions",
+   "ideological_posture": "Self-described Islamic revolutionary"
+  },
+  {
+   "id": "isr",
+   "label": "Israel",
+   "pattern": "israel|israeli",
+   "governance_framing": "Parliamentary democracy",
+   "ideological_posture": "Self-described Jewish and democratic state"
+  },
+  {
+   "id": "ukr",
+   "label": "Ukraine",
+   "pattern": "ukraine|ukrainian|kyiv",
+   "governance_framing": "Semi-presidential republic under martial law",
+   "ideological_posture": "Self-framed European integration and national sovereignty"
+  },
+  {
+   "id": "nga",
+   "label": "Nigeria",
+   "pattern": "nigeria|nigerian|abuja",
+   "governance_framing": "Federal presidential republic",
+   "ideological_posture": "Secular constitutional federalism"
+  },
+  {
+   "id": "sau",
+   "label": "Saudi Arabia",
+   "pattern": "saudi|riyadh",
+   "governance_framing": "Absolute monarchy",
+   "ideological_posture": "Islamic monarchical legitimacy"
+  },
+  {
+   "id": "tur",
+   "label": "Turkey",
+   "pattern": "turkey|turkish|ankara|erdogan",
+   "governance_framing": "Presidential republic",
+   "ideological_posture": "Constitutionally secular republic; national-conservative government"
+  },
+  {
+   "id": "ind",
+   "label": "India",
+   "pattern": "india|indian|new delhi",
+   "governance_framing": "Federal parliamentary republic",
+   "ideological_posture": "Constitutionally secular and democratic"
+  },
+  {
+   "id": "pak",
+   "label": "Pakistan",
+   "pattern": "pakistan|pakistani|islamabad",
+   "governance_framing": "Federal parliamentary Islamic republic",
+   "ideological_posture": "Constitutionally Islamic; military has large political weight"
+  },
+  {
+   "id": "prk",
+   "label": "North Korea",
+   "pattern": "north korea|pyongyang",
+   "governance_framing": "One-party state under the Workers' Party of Korea",
+   "ideological_posture": "Self-described Juche socialism"
+  },
+  {
+   "id": "eu",
+   "label": "European Union",
+   "pattern": "EU|[Ee]uropean [Uu]nion|[Bb]russels",
+   "governance_framing": "Supranational union of member states",
+   "ideological_posture": "Liberal institutionalist framing",
+   "case_sensitive": true
+  },
+  {
+   "id": "nato",
+   "label": "NATO",
+   "pattern": "NATO",
+   "governance_framing": "Intergovernmental military alliance",
+   "ideological_posture": "Collective defence"
+  }
+ ]
+}

@@ -1,0 +1,209 @@
+{
+ "source": "Wikipedia (English) conflict articles, infoboxes and lead sections, retrieved 23 Dec 2026",
+ "note": "Conflict background is quoted or condensed from the cited Wikipedia article as of its revision date. Figures are the article's reported figures, not independently verified by this dashboard. Where the article gives no figure, the brief says not confirmed.",
+ "conflicts": {
+  "gaza": {
+   "title": "Gaza war (Israel–Hamas war)",
+   "started": "7 October 2023",
+   "deaths": "Gaza Strip: 82,146+ reported killed; Israel: 2,046+ killed (802+ civilians, 1,159+ security personnel), per the article infobox",
+   "parties": "Israel vs Hamas and Palestinian Islamic Jihad (Palestinian Joint Operations Room); anti-Hamas groups listed separately",
+   "page": "Gaza_war",
+   "rev": "2026-12-23",
+   "background": "Part of the unresolved Israeli-Palestinian and Gaza-Israel conflicts; the current war began when Hamas led an attack on Israel on 7 October 2023. (Wikipedia: Gaza war)"
+  },
+  "ukraine": {
+   "title": "Russo-Ukrainian war (full-scale invasion from 2022)",
+   "started": "24 February 2022 (full-scale Russian invasion; the wider war began in 2014)",
+   "deaths": "Not confirmed: the article says reports vary widely",
+   "parties": "Russia vs Ukraine",
+   "page": "Russo-Ukrainian_war_(2022–present)",
+   "rev": "2026-12-16",
+   "background": "A major escalation of the war between Russia and Ukraine that began when Russia attacked Ukraine in 2014. (Wikipedia: Russo-Ukrainian war (2022–present))"
+  },
+  "sudan": {
+   "title": "Sudanese civil war",
+   "started": "15 April 2023",
+   "deaths": "Highly uncertain, could be more than 150,000–400,000 total killed (article infobox)",
+   "parties": "Sudanese Armed Forces vs Rapid Support Forces (RSF)",
+   "page": "Sudanese_civil_war_(2023–present)",
+   "rev": "2026-12-23",
+   "background": "Fighting began after a power struggle within the transitional administration set up after the 2021 coup. (Wikipedia: Sudanese civil war (2023–present))"
+  },
+  "lebanon": {
+   "title": "Israel–Hezbollah conflict / 2024 Lebanon war",
+   "started": "2024 Lebanon war: 17 September – 27 November 2024",
+   "deaths": "2024 war: 2,720 Lebanese killed (mostly civilians, per Lebanon); Israeli soldiers 60 killed (per IDF)",
+   "parties": "Israel vs Hezbollah (Lebanon)",
+   "page": "Israeli_invasion_of_Lebanon_(2024–present)",
+   "rev": "2026-12-18",
+   "background": "The 2024 war followed nearly 12 months of conflict between Israel and Hezbollah after the October 2023 Hamas attack on Israel. (Wikipedia: Israeli invasion of Lebanon (2024–present))"
+  },
+  "iran2026": {
+   "title": "2026 Iran war",
+   "started": "28 February 2026, when Israel and the United States launched a joint attack on Iran",
+   "deaths": "Not confirmed from the retrieved article text",
+   "parties": "United States and Israel vs Iran",
+   "page": "2026_Iran_war",
+   "rev": "2026-12-22",
+   "background": "Preceded by the Twelve-Day War in June 2025 and fighting during the Middle Eastern crisis sparked by the Gaza war. (Wikipedia: 2026 Iran war)"
+  },
+  "yemen": {
+   "title": "Yemeni civil war",
+   "started": "Late 2014 (Houthi takeover of Sanaa, September 2014)",
+   "deaths": "Not confirmed from the retrieved article text",
+   "parties": "Presidential Leadership Council (internationally recognised government) vs Houthi Supreme Political Council; Saudi-led involvement",
+   "page": "Yemeni_civil_war_(2014–present)",
+   "rev": "2026-12-22",
+   "background": "Began in September 2014 when Houthi forces took over the capital Sanaa; the rival authorities each claim legitimacy. (Wikipedia: Yemeni civil war (2014–present))"
+  },
+  "drc": {
+   "title": "Democratic Republic of the Congo–Rwanda conflict (M23 campaign)",
+   "started": "27 March 2022",
+   "deaths": "7,000+ killed between November 2024 and March 2025; 413+ killed in December 2025 (article infobox)",
+   "parties": "DR Congo (with Burundi, Uganda) vs M23 / Congo River Alliance; Rwanda accused by the DRC and UN of supporting M23",
+   "page": "Democratic_Republic_of_the_Congo–Rwanda_conflict_(2022–present)",
+   "rev": "2026-11-23",
+   "background": "Not confirmed"
+  },
+  "nigeria": {
+   "title": "Boko Haram insurgency",
+   "started": "July 2009 (Wikipedia: Boko Haram insurgency)",
+   "deaths": "Not confirmed: infobox lists government losses as unknown and militants as thousands killed, captured or surrendered",
+   "parties": "Nigeria and neighbours (Multinational Joint Task Force) vs Boko Haram, ISWAP and allied groups",
+   "page": "Boko_Haram_insurgency",
+   "rev": "2026-12-10",
+   "background": "Boko Haram was founded in 2002; its initial uprising failed and its leader Mohammed Yusuf was killed, after which the movement fractured and began an insurgency. (Wikipedia: Boko Haram insurgency)"
+  },
+  "balochistan": {
+   "title": "Insurgency in Balochistan",
+   "started": "July 1948 (current phase ongoing)",
+   "deaths": "2000–2026: 3,325 Pakistani security personnel killed; 4,028 insurgents killed (article infobox)",
+   "parties": "Pakistan vs Baloch separatist groups and jihadist groups",
+   "page": "Insurgency_in_Balochistan",
+   "rev": "2026-12-13",
+   "background": "Rooted in long-standing grievances over political marginalisation, economic underdevelopment, enforced disappearances and control of natural resources; Baloch insurgencies have occurred intermittently since 1948. (Wikipedia: Insurgency in Balochistan)"
+  },
+  "kpk": {
+   "title": "Insurgency in Khyber Pakhtunkhwa",
+   "started": "16 March 2004",
+   "deaths": "Total killed 48,863 including 10,118 civilians (SATP, February 2025, per article)",
+   "parties": "Pakistan vs Pakistani Taliban (TTP) and allied militant groups",
+   "page": "Insurgency_in_Khyber_Pakhtunkhwa",
+   "rev": "2026-12-08",
+   "background": "Began in 2004 when tensions rooted in the Pakistan Army search for Al-Qaeda fighters in Waziristan escalated into armed resistance. (Wikipedia: Insurgency in Khyber Pakhtunkhwa)"
+  },
+  "pakistan": {
+   "title": "Insurgencies in Pakistan (Khyber Pakhtunkhwa and Balochistan)",
+   "started": "Khyber Pakhtunkhwa: 16 March 2004; Balochistan: July 1948",
+   "deaths": "Khyber Pakhtunkhwa: 48,863 killed including 10,118 civilians (SATP, Feb 2025). Balochistan 2000–2026: 3,325 security personnel and 4,028 insurgents killed",
+   "parties": "Pakistan vs Pakistani Taliban and allied militants; Pakistan vs Baloch separatist groups",
+   "page": "Insurgency_in_Khyber_Pakhtunkhwa",
+   "rev": "2026-12-08",
+   "background": "Khyber Pakhtunkhwa: tensions rooted in the search for Al-Qaeda fighters in Waziristan from 2004. Balochistan: grievances over political marginalisation, economic underdevelopment and resources, with insurgencies since 1948. (Wikipedia: Insurgency in Khyber Pakhtunkhwa)"
+  },
+  "iraq": {
+   "title": "Iraqi insurgency (2017–present)",
+   "started": "9 December 2017",
+   "deaths": "ISIS 7,516 killed (Iraqi government claim); Iraqi losses unknown (article infobox)",
+   "parties": "Iraq (with coalition partners) vs Islamic State",
+   "page": "Iraqi_insurgency_(2017–present)",
+   "rev": "2026-12-21",
+   "background": "Began in 2017 after the Islamic State lost its territorial control in the War in Iraq. (Wikipedia: Iraqi insurgency (2017–present))"
+  },
+  "libya": {
+   "title": "Libyan crisis",
+   "started": "15 February 2011",
+   "deaths": "Not confirmed from the retrieved article text",
+   "parties": "Government of National Unity (Tripoli) vs Government of National Stability (Benghazi), as of April 2026",
+   "page": "Libyan_crisis_(2011–present)",
+   "rev": "2026-12-11",
+   "background": "Began with the Arab Spring protests of 2011, which led to two civil wars, foreign intervention and the killing of Muammar Gaddafi; rival governments have controlled different parts since. (Wikipedia: Libyan crisis (2011–present))"
+  },
+  "afghanistan": {
+   "title": "Republican insurgency in Afghanistan",
+   "started": "17 August 2021",
+   "deaths": "Per ICM: 2,598 killed; Taliban: undisclosed (article infobox)",
+   "parties": "Taliban government vs anti-Taliban republican resistance groups",
+   "page": "Republican_insurgency_in_Afghanistan",
+   "rev": "2026-12-22",
+   "background": "Started after the fall of Kabul in August 2021 and continues the decades-long Afghan conflict. (Wikipedia: Republican insurgency in Afghanistan)"
+  },
+  "somalia": {
+   "title": "Somali civil war (ongoing phase)",
+   "started": "2009 (ongoing phase)",
+   "deaths": "Not confirmed from the retrieved article text",
+   "parties": "Federal Government of Somalia and African Union forces vs al-Shabaab",
+   "page": "Somali_Civil_War_(2009–present)",
+   "rev": "2026-11-23",
+   "background": "Follows the insurgency after the 2006 Ethiopian invasion; al-Shabaab rose to prominence during it. (Wikipedia: Somali Civil War (2009–present))"
+  },
+  "ethiopia": {
+   "title": "Amhara war (Ethiopian civil conflict)",
+   "started": "9 April 2023",
+   "deaths": "Not confirmed from the retrieved article text",
+   "parties": "Ethiopian government vs Fano militia",
+   "page": "War_in_Amhara",
+   "rev": "2026-12-17",
+   "background": "Began after the government moved to dissolve the Amhara Special Forces and other regional forces; Fano had allied with the government during the Tigray war and saw the 2022 peace agreement as a betrayal. (Wikipedia: War in Amhara)"
+  },
+  "syria": {
+   "title": "Syria after the civil war (civil war ended December 2024)",
+   "started": "Civil war: 15 March 2011 – 8 December 2024",
+   "deaths": "Civil war total deaths 656,493+ (article infobox)",
+   "parties": "Current situation: see recent reports in the brief; civil war parties included the Assad government, opposition groups and foreign forces",
+   "page": "Syrian_civil_war",
+   "rev": "2026-12-22",
+   "background": "Began with the Syrian revolution in March 2011 as part of the Arab Spring; the Assad regime fell in December 2024, though clashes have continued. (Wikipedia: Syrian civil war)"
+  },
+  "colombia": {
+   "title": "Colombian conflict",
+   "started": "27 May 1964",
+   "deaths": "Since 2004: 4,908 army and police killed; 11,484 FARC, ELN and other irregular fighters killed (article infobox)",
+   "parties": "Colombia vs FARC dissidents, ELN, cartels and paramilitary groups",
+   "page": "Colombian_conflict",
+   "rev": "2026-12-22",
+   "background": "Rooted in La Violencia, triggered by the 1948 assassination of Jorge Eliecer Gaitan, and in anti-communist repression in rural Colombia in the 1960s. (Wikipedia: Colombian conflict)"
+  },
+  "haiti": {
+   "title": "Haitian conflict (gang war)",
+   "started": "23 May 2020",
+   "deaths": "26,300+ killed (article infobox)",
+   "parties": "Haitian government, police and multinational forces vs Viv Ansanm and other gangs",
+   "page": "Gang_war_in_Haiti",
+   "rev": "2026-12-22",
+   "background": "An armed conflict between rival gangs and the state centred on Port-au-Prince; in February 2024 rival groups united as Viv Ansanm. (Wikipedia: Gang war in Haiti)"
+  },
+  "philippines": {
+   "title": "Armed violence in the southern Philippines",
+   "started": "Not confirmed",
+   "deaths": "Not confirmed",
+   "parties": "Not confirmed",
+   "page": null,
+   "rev": null,
+   "background": "Not confirmed"
+  }
+ },
+ "byCountry": {
+  "Palestine": "gaza",
+  "Israel": "gaza",
+  "Lebanon": "lebanon",
+  "Ukraine": "ukraine",
+  "Russian Federation": "ukraine",
+  "Sudan": "sudan",
+  "Iran": "iran2026",
+  "Yemen": "yemen",
+  "Democratic Republic of the Congo": "drc",
+  "Nigeria": "nigeria",
+  "Pakistan": "pakistan",
+  "Iraq": "iraq",
+  "Libya": "libya",
+  "Afghanistan": "afghanistan",
+  "Somalia": "somalia",
+  "Ethiopia": "ethiopia",
+  "Syria": "syria",
+  "Colombia": "colombia",
+  "Haiti": "haiti",
+  "Philippines": "philippines",
+  "Armenia": null
+ }
+}

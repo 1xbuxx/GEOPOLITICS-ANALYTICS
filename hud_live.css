@@ -1,0 +1,19 @@
+.dstate{display:inline-block;font-size:7.5px;letter-spacing:.5px;padding:0 4px;border:1px solid currentColor;border-radius:2px;vertical-align:middle;white-space:nowrap}
+.ds-live_feed{color:#00c853}.ds-cached_last_known{color:#ffb800}.ds-fallback_provider{color:#00b8e6}.ds-stale_gap{color:#ff3355}
+#hud-status{padding:4px 6px;font-size:9px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.hud-row{display:flex;justify-content:space-between;gap:6px;margin-top:3px}
+.hud-src{font-size:7.5px;color:var(--dim);line-height:1.35}
+#lp{max-height:calc(100% - 24px);overflow-y:auto}
+#hud-live-feed{max-height:42%;overflow-y:auto;flex-shrink:0;border-bottom:1px solid var(--border)}
+.hud-h{display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:9px;padding:4px 8px}
+.hud-note{font-size:8.5px;color:var(--dim);padding:3px 8px}
+.mapboxgl-popup-content a{color:var(--t)}
+#radar-map,#sat-map{min-height:380px;flex:1;position:relative}
+.hud-split{display:flex;gap:8px;min-height:400px;margin-bottom:12px}
+.hud-side{width:250px;overflow-y:auto;max-height:520px;font-size:9px}
+.hud-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:9px;margin-bottom:6px}
+.hud-tools select,.hud-tools input[type=search],.hud-tools input[type=date],.hud-tools button{background:#0a0f16;color:var(--text);border:1px solid var(--border);font:inherit;padding:3px 6px}
+#hud-gdi-states{font-size:8.5px;padding:4px 10px;line-height:2;border-bottom:1px solid var(--border)}
+#hud-gdi-states>span{margin-right:8px;white-space:nowrap}
+#hud-rotate{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:5;background:rgba(5,10,16,.85);color:var(--text);border:1px solid var(--border);font:inherit;font-size:9px;padding:4px 10px;cursor:pointer}
+#hud-ng-live a{color:var(--t)}

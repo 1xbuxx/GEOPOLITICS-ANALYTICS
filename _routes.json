@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "include": [
+    "/runtime_data/offline/aircraft_mil.js",
+    "/runtime_data/offline/news.js",
+    "/runtime_data/offline/analysis.js",
+    "/runtime_data/scheduled/bundle.json"
+  ],
+  "exclude": []
+}

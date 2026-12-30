@@ -1,0 +1,32 @@
+{
+ "version": 1,
+ "domains": [
+  "regions",
+  "chokepoints",
+  "airspace_notam",
+  "satellites",
+  "sanctions_trade",
+  "social_x"
+ ],
+ "corroboration": {
+  "min_independent_modalities": 2,
+  "rule": "Distinct sources across distinct modalities; items with derived_from do not count. Client-supplied status is ignored."
+ },
+ "freshness_hours": {
+  "live_feed": 6,
+  "cached_last_known": 24
+ },
+ "transport": {
+  "http": "POST /api/scout/deltas (Content-Type: application/json; header X-Scout-Token when SCOUT_TOKEN is set)",
+  "inbox": "runtime_data/scout_inbox/*.json"
+ },
+ "suggested_cadence_minutes": {
+  "regions": 60,
+  "chokepoints": 360,
+  "airspace_notam": 60,
+  "satellites": 360,
+  "sanctions_trade": 720,
+  "social_x": 30
+ },
+ "schedule_created": false
+}

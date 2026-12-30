@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSINT HUD — Global Conflict Monitor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.2.0/mapbox-gl.css" rel="stylesheet" />
+  <link href="styles.css" rel="stylesheet" />
+  <link href="gdi.css" rel="stylesheet" />
+  <link href="hud_live.css" rel="stylesheet" />
+  <link href="layers.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="polish.css" rel="stylesheet" />
+  <link href="x_briefing.css" rel="stylesheet" />
+  <link href="phone_layout.css" rel="stylesheet" />
+  <link href="alliances.css" rel="stylesheet" />
+  <link href="alliances_extra.css" rel="stylesheet" />
+  <link href="news_side.css" rel="stylesheet" />
+  <link href="zoom_fix.css" rel="stylesheet" />
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.2.0/mapbox-gl.js"></script>
+</head>
+<body>
+  <div id="root">
+    <header id="topbar">
+      <div class="logo-block">
+        <div class="logo" id="brand-title">OSINT HUD</div>
+        <div class="logo-sub" id="brand-sub">GLOBAL CONFLICT MONITOR</div>
+      </div>
+      <div class="box-group" id="boxes-left"></div>
+      <div class="box-group" id="boxes-right">
+        <button class="tbox tab on" data-tab="map" type="button"><span class="tdot dr"></span>MAP</button>
+        <button class="tbox tab" data-tab="gdi" type="button"><span class="tdot dt"></span>DATA INTEL</button>
+        <button class="tbox" id="btn-analysis" type="button" aria-controls="an" aria-expanded="false">◈ ANALYSIS</button>
+        <button class="tbox" id="box-layers" type="button">⬡ LAYERS</button>
+        <button class="tbox" id="btn-data-modal" type="button" title="Import/Export snapshot and shortcuts">DATA / KEYS</button>
+        <div class="tbox" id="box-news">NEWS …</div>
+        <div class="tbox" id="box-events">EVENTS …</div>
+        <div class="tbox" id="box-choke">CHOKEPOINTS …</div>
+        <div class="tbox" id="box-scout">SCOUT …</div>
+        <div class="tbox" title="Headlines shown in the signal chain"><span class="ldot" id="top-mode-dot"></span><span id="sc">0</span>&nbsp;SIGNALS</div>
+        <div class="tbox" id="utc">--:--:-- UTC</div>
+      </div>
+    </header>
+
+    <aside id="left" aria-label="Signal Chain">
+      <div class="ph">
+        <span class="ph-t">SIGNAL CHAIN</span>
+        <div class="ph-actions"><span class="ph-b" id="cc">0 / 0</span><button class="mini-btn" id="btn-reset-filters" type="button" title="Reset filters">CLR</button></div>
+      </div>
+      <div class="filter-box">
+        <div class="search-row"><input id="signal-search" type="search" placeholder="Search headlines... (/)" aria-label="Search headlines" /></div>
+        <div class="filter-selects">
+          <select id="filter-region" class="filter-select" aria-label="Filter by region">
+            <option value="all">All regions</option>
+            <option value="mideast">Middle East</option>
+            <option value="africa">Africa / Nigeria</option>
+            <option value="ukraine">Ukraine</option>
+            <option value="asia">Asia-Pacific</option>
+            <option value="americas">Americas</option>
+          </select>
+          <select id="filter-source" class="filter-select" aria-label="Filter by source"><option value="all">All sources</option></select>
+        </div>
+      </div>
+      <div id="news-sources"></div>
+      <div id="feed"></div>
+      <details id="wire-block" open>
+        <summary>LIVE WIRE (GDELT) <span class="ph-b warn" id="wire-status">INIT</span> <span class="ph-b" id="nc">0</span></summary>
+        <div class="wire-controls">
+        <select id="wire-region" aria-label="Live wire theatre query">
+          <option value="all">Global theatres</option>
+          <option value="mideast">Middle East / Hormuz</option>
+          <option value="ukraine">Ukraine / Russia</option>
+          <option value="africa">Nigeria / Sahel / Sudan</option>
+          <option value="asia">Taiwan / Myanmar</option>
+          <option value="americas">Americas</option>
+        </select>
+          <button class="mini-btn" id="btn-wire-refresh" type="button" title="Refresh live wire (R)">↻</button>
+        </div>
+        <div class="wire-meta"><span id="wire-source">Source: GDELT DOC 2.0</span><span id="wire-updated">—</span></div>
+        <div id="wire"></div>
+      </details>
+    </aside>
+
+    <main id="ctr">
+      <div id="map"></div>
+      <canvas id="space-canvas" aria-label="Satellites in orbit around the globe"></canvas>
+      <button class="edge-toggle" id="toggle-left" type="button" title="Toggle Signal Chain ([)" aria-label="Toggle Signal Chain">‹</button>
+      <section id="lp" class="float-panel" aria-label="Layers">
+        <div class="fp-head" data-collapse="lp"><span class="fp-title">⬡ LAYERS</span><span class="fp-caret">▾</span></div>
+        <div class="fp-body">
+          <div class="lsec">Map style</div>
+          <div class="sgrid">
+            <button class="sbtn on" type="button" data-style="satellite">🛰 SAT</button>
+            <button class="sbtn" type="button" data-style="dark">🌑 DARK</button>
+            <button class="sbtn" type="button" data-style="street">🗺 STREET (OSM)</button>
+            <button class="sbtn" type="button" data-style="terrain">⛰ TERRAIN</button>
+          </div>
+
+          <div class="lsec">Orbital surveillance</div>
+          <div id="orbit-rows"></div>
+          <div class="lsec">Core layers</div>
+<button class="lr" type="button" data-hud="ev"><span class="lc on" ></span><span class="li">⚔️</span><span class="ll">Conflict zones (headlines)</span><span class="lmeta" id="meta-live-ev"></span></button>
+<button class="lr" type="button" data-hud="ac"><span class="lc on" ></span><span class="li">✈️</span><span class="ll">Aviation: military aircraft</span><span class="lmeta" id="meta-live-ac"></span></button>
+<button class="lr" type="button" data-extra="acnear"><span class="lc"></span><span class="li">🛫</span><span class="ll">Aviation: all near map centre</span><span class="lmeta" id="meta-acnear"></span></button>
+          <div id="core-rows"></div>
+          <div class="lsec">More layers</div>
+<button class="lr" type="button" data-hud="eq"><span class="lc" ></span><span class="li">🌐</span><span class="ll">Earthquakes M4.5+</span><span class="lmeta" id="meta-live-eq"></span></button>
+<button class="lr" type="button" data-extra="navint"><span class="lc"></span><span class="li">🛰</span><span class="ll">Navigation interference (GNSS)</span><span class="lmeta" id="meta-navint"></span></button>
+          <div id="more-rows"></div>
+<button class="lr" type="button" disabled title="No open route dataset connected. Chokepoint transit figures are in the Chokepoints layer."><span class="lc"></span><span class="li">—</span><span class="ll">Trade routes</span><span class="lmeta">NOT ADDED</span></button>
+<button class="lr" type="button" disabled title="No public geolocated cyber feed connected."><span class="lc"></span><span class="li">—</span><span class="ll">Cyber security</span><span class="lmeta">NOT ADDED</span></button>
+<button class="lr" type="button" disabled title="No global open water-level feed connected."><span class="lc"></span><span class="li">—</span><span class="ll">Water levels</span><span class="lmeta">NOT ADDED</span></button>
+
+          <div class="lsec">Focus</div>
+          <button class="lr" type="button" id="btn-nigeria"><span class="li">🇳🇬</span><span class="ll">Nigeria: fly there, filter news</span></button>
+          <div class="lsec">Archive and static reference (not live)</div>
+<button class="lr" type="button" data-layer="ev"><span class="lc" id="lc-ev"></span><span class="li">⚔️</span><span class="ll">Conflicts · 11 Dec snapshot</span><span class="lmeta" id="meta-a-ev"><span class="dstate ds-stale_gap">STALE</span></span></button>
+<button class="lr" type="button" data-layer="hm"><span class="lc" id="lc-hm"></span><span class="li">🔥</span><span class="ll">Heatmap · 11 Dec snapshot</span><span class="lmeta" id="meta-a-hm"><span class="dstate ds-stale_gap">STALE</span></span></button>
+<button class="lr" type="button" data-layer="ng"><span class="lc" id="lc-ng"></span><span class="li">🇳🇬</span><span class="ll">Nigeria zones · 11 Dec snapshot</span><span class="lmeta" id="meta-a-ng"><span class="dstate ds-stale_gap">STALE</span></span></button>
+<button class="lr" type="button" data-layer="bm"><span class="lc" id="lc-bm"></span><span class="li">⭐</span><span class="ll">US Mideast bases · 11 Dec list</span><span class="lmeta" id="meta-a-bm"><span class="dstate ds-stale_gap">STALE</span></span></button>
+<button class="lr" type="button" data-layer="ol"><span class="lc" id="lc-ol"></span><span class="li">🛢️</span><span class="ll">Oil / gas sites · static</span><span class="lmeta" id="meta-a-ol"><span class="dstate ds-stale_gap">STATIC</span></span></button>
+        </div>
+      </section>
+      <section id="an" class="float-panel" aria-label="Analysis" hidden>
+        <div class="fp-head"><span class="fp-title">⬡ ANALYSIS TAGS</span><button type="button" class="mini-btn" id="btn-an-close">✕</button></div>
+        <div class="lsec">Analysis (off by default)</div>
+          <div id="analysis-rows"></div>
+        <div id="an-body"></div>
+      </section>
+      <section id="tz" class="float-panel" aria-label="Theatre Times">
+        <div class="fp-head"><span class="fp-title">⏱ THEATRE TIMES</span><button type="button" id="tz-close" title="Close theatre times" aria-label="Close theatre times">✕</button></div>
+        <div class="fp-body" id="tz-list"></div>
+      </section>
+      <button type="button" class="tbox" id="tz-open" hidden>⏱ TIMES</button>
+      <div class="mbdg"><span class="ldot" id="map-mode-dot"></span><span id="map-mode-label">LOADING</span><button class="mini-btn" id="btn-reset-view" type="button" title="Reset globe view (Esc)">RESET</button></div>
+
+      <!-- Tab: Global Data Intelligence -->
+      <section id="tv-gdi" class="tv" aria-label="Global Data Intelligence">
+        <div id="hud-gdi-states"></div>
+        <div class="gdi-shell">
+          <div class="tvh" style="color:var(--t)">
+            <span>🛰 GLOBAL DATA INTELLIGENCE — DISCOVERY, STAC &amp; AI OPS</span>
+            <div class="tv-tools">
+              <span id="gdi-busy" style="font-size:8.5px;color:var(--g)"></span>
+            </div>
+          </div>
+          <nav class="gdi-subnav" id="gdi-subnav" aria-label="Global Data Intelligence views"></nav>
+          <div class="gdi-content" id="gdi-content"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Status Bar -->
+    <footer id="sb">
+      <div id="status-pills" style="display:flex;height:100%;flex-shrink:0"></div>
+      <div id="tw" aria-label="Status ticker">
+        <div class="ticker-track" id="ticker-track"></div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="legacy" hidden aria-hidden="true">
+    <span id="snapshot-tag"></span><span id="filter-summary"></span>
+    <select id="filter-severity"><option value="all">All</option><option value="CRITICAL">CRITICAL</option><option value="HIGH">HIGH</option><option value="INFO">INFO</option></select>
+    <div id="analyst-scores"></div><div id="tolls-list"></div><div id="esc-note"></div><div id="esc-ring"></div><div id="esc-pct"></div><div id="esc-label"></div>
+    <div id="aircraft-links"></div><div id="vessel-jumps"></div><div id="hud-chokepoints"></div><div id="hud-status"></div><div id="hud-ng-live"></div>
+    <span id="nigeria-title"></span><div id="ng-sev-filters"></div><div id="ngg"></div>
+    <span id="bases-title"></span><div id="base-region-filters"></div><div id="blist"></div>
+    <aside id="right"></aside><button id="toggle-right" type="button"></button>
+  </div>
+
+  <!-- Data / Shortcuts Modal -->
+  <div class="modal-backdrop" id="data-modal" role="dialog" aria-modal="true" aria-labelledby="data-modal-title">
+    <div class="modal">
+      <div class="modal-head">
+        <span id="data-modal-title">DATA TOOLS &amp; KEYBOARD SHORTCUTS</span>
+        <button class="mini-btn" id="btn-close-modal" type="button">ESC</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-section">
+          <div class="modal-label">SNAPSHOT JSON (STORED LOCALLY IN BROWSER)</div>
+          <div class="modal-row">
+            <button class="pill-btn" id="btn-export-json" type="button">Export JSON</button>
+            <label class="pill-btn" style="display:inline-flex;align-items:center">
+              Import JSON
+              <input id="input-import-json" type="file" accept="application/json,.json" hidden />
+            </label>
+            <button class="pill-btn" id="btn-reset-snapshot" type="button">Reset Built-in</button>
+          </div>
+          <div id="data-msg" style="margin-top:6px;color:var(--dim)"></div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-label">KEYBOARD SHORTCUTS</div>
+          <div class="shortcut-grid">
+            <div><span class="kbd">/</span> Focus signal search</div>
+            <div><span class="kbd">Esc</span> Close popup / reset view</div>
+            <div><span class="kbd">1</span> Map · <span class="kbd">2</span> Data Intel</div>
+            <div><span class="kbd">R</span> Refresh GDELT live wire</div>
+            <div><span class="kbd">[</span> Toggle left sidebar</div>
+            <div><span class="kbd">]</span> Toggle right sidebar</div>
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-label">CONFIGURATION &amp; SECURITY NOTE</div>
+          <div style="font-size:8.5px;color:var(--dim);line-height:1.5">
+            Runtime settings (Mapbox token, GDELT query templates, refresh interval) live in <code>config.js</code>. Restrict your public Mapbox token by URL referrer before deploying publicly. Built-in snapshot data lives in <code>data.js</code>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="file_mode.js"></script>
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="fallback_world.js"></script>
+  <script src="fallback_map.js"></script>
+  <script src="app.js"></script>
+  <script src="gdi.js"></script>
+  <script src="vendor/satellite.min.js"></script>
+  <script src="space_hud.js"></script>
+  <script src="layers_hud.js"></script>
+  <script src="analysis_hud.js"></script>
+  <script src="news.js"></script>
+  <script src="hud_live.js"></script>
+  <script src="topbar.js"></script>
+  <script src="runtime_data/polish/conflict_briefs.js"></script>
+  <script src="polish.js"></script>
+  <script src="runtime_data/polish/x_briefing.js"></script>
+  <script src="x_briefing.js"></script>
+  <script src="phone_layout.js"></script>
+  <script src="alliances.js"></script>
+  <script src="alliances_extra.js"></script>
+  <script src="news_side.js"></script>
+  <script src="zoom_fix.js"></script>
+</body>
+</html>

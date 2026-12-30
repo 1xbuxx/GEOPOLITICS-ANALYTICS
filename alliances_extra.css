@@ -1,0 +1,48 @@
+
+#al-oil-panel { position: absolute; right: 12px; bottom: 44px; max-width: min(320px, 92vw); max-height: 60vh; overflow-y: auto; pointer-events: auto; background: rgba(8,10,14,.9); border: 1px solid #343a40; border-radius: 5px; padding: 8px 10px; font-size: 11px; color: #e6edf5; }
+#al-oil-panel[hidden] { display: none; }
+#al-oil-panel h3 { margin: 0 0 4px; font-size: 11px; letter-spacing: .12em; color: #fdba74; }
+#al-oil-panel ol { margin: 0; padding-left: 18px; }
+#al-oil-panel li { padding: 1px 0; }
+#al-oil-panel li .al-sw { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 50%; }
+#al-ui .al-org-filters { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+#al-ui .al-chip { background: rgba(20,24,32,.9); color: #d6dde3; border: 1px solid #343a40; border-radius: 10px; padding: 2px 7px; font-size: 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+#al-ui .al-chip.on { border-color: #38bdf8; color: #7dd3fc; }
+#al-ui .al-chip .al-sw { width: 9px; height: 9px; border-radius: 50%; }
+.al-card-popup .mapboxgl-popup-content { max-height: 60vh; overflow-y: auto; }
+.al-card-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+.al-card dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; margin: 0; }
+.al-card dt { color: #7dd3fc; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; padding-top: 2px; }
+.al-card dd { margin: 0; }
+.al-card-src, .al-card small { color: #8f9ba4; font-size: 9px; }
+@media (max-width: 820px) {
+  #al-oil-panel { right: 6px; bottom: 40px; max-width: 56vw; max-height: 42vh; font-size: 10px; }
+  #al-ui .al-legend { max-width: 60vw; max-height: 40vh; }
+  #al-ui .al-top { top: 6px; }
+}
+
+/* Fixed country / organisation card: right side on desktop, bottom sheet on phone, above legends. */
+#al-card-panel { position: fixed; z-index: 130; right: 12px; top: 96px; width: min(360px, 92vw); max-height: calc(100vh - 150px); overflow: hidden; display: flex; flex-direction: column; background: rgba(8,10,14,.96); color: #e6edf5; border: 1px solid #38bdf8; border-radius: 6px; font: 12px var(--sans, sans-serif); box-shadow: 0 8px 30px rgba(0,0,0,.7); }
+#al-card-panel[hidden] { display: none !important; }
+#al-card-panel .al-card-body { overflow-y: auto; padding: 10px 12px 12px; }
+#al-card-panel .al-card-close { position: absolute; top: 4px; right: 6px; background: transparent; border: 0; color: #e6edf5; font-size: 20px; line-height: 1; cursor: pointer; padding: 2px 6px; z-index: 1; }
+#al-card-panel .al-card-title { padding-right: 22px; }
+#al-card-panel hr { border: 0; border-top: 1px solid #343a40; margin: 8px 0; }
+body.alliance-mode .sat-tip, body.alliance-mode .cz-tip { display: none !important; }
+body:not(.alliance-mode) #al-card-panel { display: none !important; }
+@media (max-width: 820px) {
+  #al-card-panel { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-height: 56vh; }
+  #al-card-panel .al-card dl { grid-template-columns: 1fr; gap: 0; }
+  #al-card-panel .al-card dd { margin-bottom: 5px; }
+}
+
+/* Phone country card: short source labels so the debt value is visible without scrolling. */
+.src-short { display: none; }
+.al-members { margin-top: 4px; line-height: 1.35; }
+@media (max-width: 820px) {
+  .src-full { display: none; }
+  .src-short { display: inline; }
+  #al-card-panel .al-card dd { margin-bottom: 3px; }
+  #al-card-panel .al-card-body { padding: 8px 10px 10px; }
+  #al-card-panel { max-height: 62vh; }
+}
