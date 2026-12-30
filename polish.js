@@ -975,8 +975,8 @@
     }
 
     // X NEWS · LIVE TRENDING: connected to real life. The old panel showed a saved
-    // 22 Dec X snapshot forever. Now it clusters the live news wire (13 outlets,
-    // refreshed by the scheduler every 15 min + browser-live wires) into the stories
+    // 22 Dec X snapshot forever. Now it clusters the live news wire (browser-live
+    // verified outlets on static hosting; full wire when the server/scheduler runs) into the stories
     // most outlets are carrying right now, newest first. New clusters pop in marked
     // NEW on each 60-second refresh; nothing is shown from the saved snapshot.
     const STOP = new Set('the a an and or of to in on for with as at by from is are was were be been it its this that after over under amid says say said will would could has have had not but who what when where how new live update updates'.split(' '));

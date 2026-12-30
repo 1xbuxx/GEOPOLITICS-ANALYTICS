@@ -109,3 +109,18 @@ Military/recon beams and ground footprints (and the grey Starlink ones) are draw
   outlets named as "also …"), newest first, new signals marked NEW, refreshing every
   90 seconds. The GDELT Live Wire drops anything already shown in the Signal Chain, so
   one story appears once on screen.
+
+## GitHub Pages hosting (30 Dec 2026)
+
+GitHub is where this code is stored and served from (`.github/workflows/pages.yml`
+deploys `main` to GitHub Pages on every push). No Cloudflare deploy.
+
+Static hosting has no server, KV or scheduler, so `file_mode.js` answers the
+news requests in the browser from outlets verified to allow browser requests
+(CORS `*`) and to carry today's headlines: DW World, ABC News International,
+NYT World, CNA World, Dawn, Vanguard Nigeria and Daily Trust. X NEWS, Signal
+Chain and Scout all derive from that live wire, refreshing every 60–90 seconds
+with the updated date/time shown. Outlets without browser access (BBC,
+Al Jazeera, Guardian, France 24, UN, CBS, Google News) are never simulated:
+they only appear from a server/scheduler copy, labelled CACHED with its date,
+and headlines older than 72 h are dropped rather than shown as current.

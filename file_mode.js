@@ -441,19 +441,30 @@
     americas: /\b(venezuela|mexico|cuba|brazil|haiti|colombia|canada|trump|us |united states|washington|pentagon|cartel)\b/i,
   };
   const classifyRegion = (text) => Object.keys(REGION_KEYWORDS).find((k) => REGION_KEYWORDS[k].test(text)) || 'global';
+  // Browser-live wires: only outlets verified (2026-12-30) to send
+  // Access-Control-Allow-Origin: * and to carry today's headlines, so a static
+  // host (GitHub Pages, no server/KV/scheduler) still shows real current news.
+  // Outlets without CORS (BBC, Al Jazeera, Guardian, France 24, UN, CBS, Google
+  // News) are NOT faked here; they only appear via the server/scheduler copy,
+  // clearly labelled CACHED with its date, and are dropped once older than 72 h.
   const BROWSER_FEEDS = [
     { id: 'DW', name: 'DW World', url: 'https://rss.dw.com/rdf/rss-en-world', badge: 'tt' },
-    { id: 'ABC', name: 'ABC News International', url: 'https://abcnews.go.com/abcnews/internationalheadlines', badge: 'tg' },
+    { id: 'ABC', name: 'ABC News International', url: 'https://abcnews.com/abcnews/internationalheadlines', badge: 'tg' },
+    { id: 'NYT', name: 'NYT World', url: 'https://rss.nytimes.com/services/xml/rss/nyt/World.xml', badge: 'tt' },
+    { id: 'CNA', name: 'CNA World', url: 'https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=10416', badge: 'tg' },
+    { id: 'DAWN', name: 'Dawn', url: 'https://www.dawn.com/feeds/home', badge: 'tt' },
+    { id: 'VANGUARD', name: 'Vanguard Nigeria', url: 'https://www.vanguardngr.com/feed/', badge: 'tg' },
+    { id: 'DAILYTRUST', name: 'Daily Trust', url: 'https://dailytrust.com/feed/', badge: 'tt' },
   ];
   function parseRss(xml, f) {
     const doc = new DOMParser().parseFromString(xml, 'text/xml');
     const txt = (el, sel) => (el.querySelector(sel)?.textContent || '').replace(/\s+/g, ' ').trim();
-    return [...doc.querySelectorAll('item')].slice(0, 30).map((it) => {
+    return [...doc.querySelectorAll('item, entry')].slice(0, 30).map((it) => {
       const title = txt(it, 'title');
-      const link = txt(it, 'link');
-      const pubRaw = txt(it, 'pubDate') || txt(it, 'date');
+      const link = txt(it, 'link') || it.querySelector('link')?.getAttribute('href') || '';
+      const pubRaw = txt(it, 'pubDate') || txt(it, 'date') || txt(it, 'published') || txt(it, 'updated');
       const t = pubRaw ? Date.parse(pubRaw) : NaN;
-      const desc = txt(it, 'description').slice(0, 220);
+      const desc = (txt(it, 'description') || txt(it, 'summary')).replace(/<[^>]*>/g, ' ').slice(0, 220);
       return { source_id: f.id, source_name: f.name, via: null, data_state: 'live_feed', badge: f.badge, title, summary: desc, url: /^https?:\/\//i.test(link) ? link : '#', pub_date: Number.isFinite(t) ? new Date(t).toISOString() : null, pub_ts: Number.isFinite(t) ? t : 0, region: classifyRegion(`${title} ${desc}`) };
     }).filter((i) => i.title);
   }
@@ -463,12 +474,15 @@
     const snap = await saved('news');
     if (!snap) return null;
     if (!newsState) {
-      const d = cachedCopy(snap, 7 * DAY, snap.updated_at);
+      // Saved copy is a fallback only: past 48 h it is a stale gap, and items
+      // older than 72 h are never shown as current headlines.
+      const d = cachedCopy(snap, 48 * HOUR, snap.updated_at);
       d.feeds = d.feeds.map((f) => ({ ...f, data_state: d.data_state }));
-      d.items = d.items.map((i) => ({ ...i, data_state: d.data_state }));
+      d.items = d.items.filter((i) => i.pub_ts && Date.now() - i.pub_ts < 72 * HOUR)
+        .map((i) => ({ ...i, data_state: d.data_state }));
       newsState = d;
     }
-    const live = await refreshed('news', 4 * MIN, async () => {
+    const live = await refreshed('news', 50 * 1000, async () => {
       const res = await Promise.allSettled(BROWSER_FEEDS.map(async (f) => parseRss(await remote(f.url, { text: true, timeout: 12000 }), f)));
       const got = res.map((r, i) => ({ feed: BROWSER_FEEDS[i], items: r.status === 'fulfilled' ? r.value.filter((x) => x.pub_ts && Date.now() - x.pub_ts < 72 * HOUR).sort((a, b) => b.pub_ts - a.pub_ts).slice(0, 25) : [] }));
       if (!got.some((g) => g.items.length)) throw new Error('no browser-readable news feed answered');
@@ -480,7 +494,8 @@
       const items = [];
       const seen = new Set();
       const fresh = live.flatMap((g) => g.items);
-      const kept = snap.items.filter((i) => !ids.has(i.source_id)).map((i) => ({ ...i, data_state: 'cached_last_known' }));
+      const kept = snap.items.filter((i) => !ids.has(i.source_id) && i.pub_ts && Date.now() - i.pub_ts < 72 * HOUR)
+        .map((i) => ({ ...i, data_state: 'cached_last_known' }));
       for (const item of [...fresh, ...kept].sort((a, b) => b.pub_ts - a.pub_ts)) {
         const norm = item.title.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 56);
         if (!seen.has(norm)) { seen.add(norm); items.push(item); }
@@ -488,8 +503,14 @@
       const feeds = snap.feeds.map((f) => {
         const g = live.find((x) => x.feed.id === f.id);
         if (g && g.items.length) return { ...f, ok: true, count: g.items.length, data_state: 'live_feed' };
-        return { ...f, data_state: 'cached_last_known' };
+        const keptCount = kept.filter((i) => i.source_id === f.id).length;
+        return { ...f, ok: keptCount > 0, count: keptCount, data_state: keptCount ? 'cached_last_known' : 'stale_gap' };
       });
+      for (const g of live) {
+        if (g.items.length && !feeds.some((f) => f.id === g.feed.id)) {
+          feeds.push({ id: g.feed.id, name: g.feed.name, via: null, ok: true, count: g.items.length, data_state: 'live_feed' });
+        }
+      }
       d = { ...clone(snap), offline_saved_copy: false, ok: true, items, feeds, total: items.length, updated_at: nowIso(), fetched_at: nowIso(), data_state: 'live_feed', live_sources: [...ids] };
       newsState = d;
     }
@@ -661,10 +682,59 @@
     return d;
   }
 
+  // Scout place signals counted in the browser from the live wire, so static
+  // hosting (no scheduler/KV) still gets current signals instead of a frozen copy.
+  // Counting rules only: headlines per place, outlets, cadence. No invented events.
+  const NEGATIVE = /\b(kill|killed|dead|death|attack|strike|bomb|war|clash|crisis|threat|sanction|hostage|missile|drone|offensive|violence|protest|coup)\w*\b/i;
+  function scoutSignals(items) {
+    const now = Date.now();
+    const by = new Map();
+    for (const i of items || []) {
+      if (!i.pub_ts || now - i.pub_ts > 48 * HOUR) continue;
+      const place = PLACES.filter((p) => p.re.test(i.title)).sort((a, b) => b.rank - a.rank)[0];
+      if (!place) continue;
+      if (!by.has(place.label)) by.set(place.label, { place, list: [] });
+      by.get(place.label).list.push(i);
+    }
+    const out = [];
+    for (const { place, list } of by.values()) {
+      const recent = list.filter((i) => now - i.pub_ts <= 12 * HOUR).sort((a, b) => b.pub_ts - a.pub_ts);
+      const prior = list.filter((i) => now - i.pub_ts > 12 * HOUR);
+      if (!recent.length) continue;
+      const outlets = new Set(recent.map((i) => i.source_name));
+      const headlines = recent.slice(0, 3).map((i) => ({ title: i.title, url: i.url, source: i.source_name, time: i.pub_date }));
+      const base = { place: place.label, coords: [place.lon, place.lat], headlines };
+      if (outlets.size >= 3 && recent.length >= 4) {
+        out.push({ ...base, lens: 'psychosphere', tag: 'media amplification', status: 'uncorroborated lead/signal', modalities: ['text_media'], detail: `${recent.length} headlines from ${outlets.size} outlets in 12 h` });
+      } else if (recent.length >= 3 && recent.length >= 2 * (prior.length / 3)) {
+        out.push({ ...base, lens: 'behavioralist', tag: 'reporting cadence', detail: `${recent.length} headlines in 12 h vs ${prior.length} in the prior 36 h` });
+      } else if (recent.length >= 2 && outlets.size >= 2) {
+        out.push({ ...base, lens: 'behavioralist', tag: 'multi-outlet reporting', detail: `${recent.length} headlines from ${outlets.size} outlets in 12 h` });
+      }
+      const share = (l) => (l.length ? l.filter((i) => NEGATIVE.test(i.title)).length / l.length : 0);
+      if (recent.length >= 3 && prior.length >= 3 && share(recent) - share(prior) >= 0.34) {
+        out.push({ ...base, lens: 'psychosphere', tag: 'sentiment anomaly', status: 'uncorroborated lead/signal', modalities: ['text_media'], detail: `negative-wording share ${Math.round(share(prior) * 100)}% -> ${Math.round(share(recent) * 100)}%` });
+      }
+    }
+    return out.sort((a, b) => Date.parse(b.headlines[0]?.time || 0) - Date.parse(a.headlines[0]?.time || 0));
+  }
+
   async function analysis() {
     const snap = await saved('analysis');
     if (!snap) return null;
-    const d = cachedCopy(snap, 7 * DAY);
+    const n = await news(new URLSearchParams('limit=300'));
+    if (n && !n.offline_saved_copy && n.data_state === 'live_feed') {
+      const d = clone(snap);
+      d.place_signals = scoutSignals(n.items);
+      d.items = (d.items || []).filter((i) => i.time && Date.now() - Date.parse(i.time) <= 48 * HOUR);
+      d.headlines_scanned = n.items.length;
+      d.data_state = 'live_feed';
+      d.offline_saved_copy = false;
+      d.fetched_at = n.updated_at || nowIso();
+      d.updated_at = d.fetched_at;
+      return d;
+    }
+    const d = cachedCopy(snap, 48 * HOUR);
     if (scheduledFresh(snap, 45 * MIN)) {
       // Keep the scheduler's own label (live_feed, or fallback_provider when some wires failed).
       d.data_state = snap.data_state === 'live_feed' ? 'live_feed' : (snap.data_state || 'fallback_provider');
