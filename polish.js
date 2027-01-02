@@ -957,9 +957,7 @@
         const fresh = scoutSeen ? new Set(keys.filter((k) => !scoutSeen.has(k))) : new Set();
         scoutSeen = new Set(keys);
         $('bb-news-meta').textContent = stateLabel(d) + ' · ' + sigs.length + ' signals · ' + fmt(d.fetched_at);
-        const top = $('box-scout');
-        if (top) { top.innerHTML = 'SCOUT ' + badge(d.offline_saved_copy ? 'cached_last_known' : (d.data_state || 'live_feed')) + ' ' + sigs.length; top.title = 'Live scout signals updated ' + (d.fetched_at || ''); }
-        box.innerHTML = sigs.length ? sigs.map((x) => {
+                box.innerHTML = sigs.length ? sigs.map((x) => {
           const h = (x.headlines || [])[0] || {};
           return '<div class="bb-item scout-item' + (fresh.has(x.place + '|' + x.tag) ? ' bb-new' : '') + '">'
             + '<span class="scout-place">' + esc(x.place) + '</span> <span class="scout-tag">' + esc(x.tag) + '</span>'

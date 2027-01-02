@@ -62,14 +62,11 @@
     } catch { /* style still loading */ }
   }
 
-  // The analysis lenses live in their own ANALYSIS panel, opened by the top-bar ANALYSIS button, not in the layers list.
-  let panelOpen = false;
+  // Analysis lenses live inside the one Layers drawer.
   function render() {
-    const panel = document.getElementById('an');
-    panel.hidden = !(panelOpen || on.size);
-    document.getElementById('btn-analysis')?.classList.toggle('on', !panel.hidden);
     draw();
-    if (!on.size) return;
+    const body0 = document.getElementById('an-body');
+    if (!on.size) { if (body0) body0.innerHTML = ''; return; }
     const body = document.getElementById('an-body');
     if (!data) { body.innerHTML = `Analysis unavailable ${badge('stale_gap')}`; return; }
     body.innerHTML = `<div class="an-note">${badge(data.data_state)} ${esc(data.headlines_scanned)} headlines, last 48 h. Tags describe wording; they are not findings.</div>`
@@ -86,7 +83,7 @@
   }
 
   document.addEventListener('click', (e) => {
-    if (!e.target.closest || !e.target.closest('#lp, #lp-right, #an')) return;
+    if (!e.target.closest || !e.target.closest('#lp, #lp-right')) return;
     const b = e.target.closest('[data-lens]');
     if (!b) return;
     const id = b.dataset.lens;
@@ -95,21 +92,6 @@
     b.querySelector('.lc').classList.toggle('on', on.has(id));
     render();
     if (on.size) load();
-  });
-  document.getElementById('btn-analysis')?.addEventListener('click', () => {
-    panelOpen = document.getElementById('an').hidden;
-    if (!panelOpen) {
-      on.clear();
-      document.querySelectorAll('[data-lens] .lc').forEach((n) => n.classList.remove('on'));
-    }
-    render();
-    document.getElementById('btn-analysis').setAttribute('aria-expanded', String(panelOpen));
-  });
-  document.getElementById('btn-an-close').addEventListener('click', () => {
-    panelOpen = false;
-    on.clear();
-    document.querySelectorAll('[data-lens] .lc').forEach((n) => n.classList.remove('on'));
-    render();
   });
   bridge.getMap()?.on('style.load', draw);
   setInterval(() => { if (on.size) load(); }, 5 * 60000);

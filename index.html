@@ -6,18 +6,19 @@
   <title>OSINT HUD — Global Conflict Monitor</title>
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
   <link href="https://api.mapbox.com/mapbox-gl-js/v3.2.0/mapbox-gl.css" rel="stylesheet" />
-  <link href="styles.css?v=live20270102" rel="stylesheet" />
-  <link href="gdi.css?v=live20270102" rel="stylesheet" />
-  <link href="hud_live.css?v=live20270102" rel="stylesheet" />
-  <link href="layers.css?v=live20270102" rel="stylesheet" />
+  <link href="styles.css?v=arrange20270102" rel="stylesheet" />
+  <link href="gdi.css?v=arrange20270102" rel="stylesheet" />
+  <link href="hud_live.css?v=arrange20270102" rel="stylesheet" />
+  <link href="layers.css?v=arrange20270102" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link href="polish.css?v=live20270102" rel="stylesheet" />
-  <link href="x_briefing.css?v=live20270102" rel="stylesheet" />
-  <link href="phone_layout.css?v=live20270102" rel="stylesheet" />
-  <link href="alliances.css?v=live20270102" rel="stylesheet" />
-  <link href="alliances_extra.css?v=live20270102" rel="stylesheet" />
-  <link href="news_side.css?v=live20270102" rel="stylesheet" />
-  <link href="zoom_fix.css?v=live20270102" rel="stylesheet" />
+  <link href="polish.css?v=arrange20270102" rel="stylesheet" />
+  <link href="x_briefing.css?v=arrange20270102" rel="stylesheet" />
+  <link href="phone_layout.css?v=arrange20270102" rel="stylesheet" />
+  <link href="alliances.css?v=arrange20270102" rel="stylesheet" />
+  <link href="alliances_extra.css?v=arrange20270102" rel="stylesheet" />
+  <link href="news_side.css?v=arrange20270102" rel="stylesheet" />
+  <link href="zoom_fix.css?v=arrange20270102" rel="stylesheet" />
+  <link href="arrange.css?v=arrange20270102" rel="stylesheet" />
   <script src="https://api.mapbox.com/mapbox-gl-js/v3.2.0/mapbox-gl.js"></script>
 </head>
 <body>
@@ -30,24 +31,23 @@
       <div class="box-group" id="boxes-left"></div>
       <div class="box-group" id="boxes-right">
         <button class="tbox tab on" data-tab="map" type="button"><span class="tdot dr"></span>MAP</button>
-        <button class="tbox tab" data-tab="gdi" type="button"><span class="tdot dt"></span>DATA INTEL</button>
-        <button class="tbox" id="btn-analysis" type="button" aria-controls="an" aria-expanded="false">◈ ANALYSIS</button>
         <button class="tbox" id="box-layers" type="button">⬡ LAYERS</button>
-        <button class="tbox" id="btn-data-modal" type="button" title="Import/Export snapshot and shortcuts">DATA / KEYS</button>
-        <div class="tbox" id="box-news">NEWS …</div>
-        <div class="tbox" id="box-events">EVENTS …</div>
-        <div class="tbox" id="box-choke">CHOKEPOINTS …</div>
-        <div class="tbox" id="box-scout">SCOUT …</div>
-        <div class="tbox" title="Headlines shown in the signal chain"><span class="ldot" id="top-mode-dot"></span><span id="sc">0</span>&nbsp;SIGNALS</div>
         <div class="tbox" id="utc">--:--:-- UTC</div>
       </div>
     </header>
 
     <aside id="left" aria-label="Signal Chain">
       <div class="ph">
-        <span class="ph-t">SIGNAL CHAIN</span>
+        <span class="ph-t">NEWS</span><span id="feed-clocks"></span>
         <div class="ph-actions"><span class="ph-b" id="cc">0 / 0</span><button class="mini-btn" id="btn-reset-filters" type="button" title="Reset filters">CLR</button></div>
       </div>
+      <nav id="feed-tabs" aria-label="News feed">
+        <button type="button" class="feed-tab on" data-feed-tab="headlines">Headlines</button>
+        <button type="button" class="feed-tab" data-feed-tab="wire">Live Wire</button>
+        <button type="button" class="feed-tab" data-feed-tab="scout">Scout</button>
+        <button type="button" class="feed-tab" data-feed-tab="x">X</button>
+      </nav>
+      <section class="feed-pane on" data-feed-pane="headlines">
       <div class="filter-box">
         <div class="search-row"><input id="signal-search" type="search" placeholder="Search headlines... (/)" aria-label="Search headlines" /></div>
         <div class="filter-selects">
@@ -64,6 +64,8 @@
       </div>
       <div id="news-sources"></div>
       <div id="feed"></div>
+      </section>
+      <section class="feed-pane" data-feed-pane="wire" hidden>
       <details id="wire-block" open>
         <summary>LIVE WIRE (GDELT) <span class="ph-b warn" id="wire-status">INIT</span> <span class="ph-b" id="nc">0</span></summary>
         <div class="wire-controls">
@@ -80,6 +82,9 @@
         <div class="wire-meta"><span id="wire-source">Source: GDELT DOC 2.0</span><span id="wire-updated">—</span></div>
         <div id="wire"></div>
       </details>
+      </section>
+      <section class="feed-pane" data-feed-pane="scout" hidden><div id="scout-pane"><div class="empty-state">Scouting live signals…</div></div></section>
+      <section class="feed-pane" data-feed-pane="x" hidden><div id="x-pane"><div class="empty-state">Connecting to live events…</div></div></section>
     </aside>
 
     <main id="ctr">
@@ -97,7 +102,7 @@
             <button class="sbtn" type="button" data-style="terrain">⛰ TERRAIN</button>
           </div>
 
-          <div class="lsec">Orbital surveillance</div>
+          <div class="lsec">Satellites (off by default)</div>
           <div id="orbit-rows"></div>
           <div class="lsec">Core layers</div>
 <button class="lr" type="button" data-hud="ev"><span class="lc on" ></span><span class="li">⚔️</span><span class="ll">Conflict zones (headlines)</span><span class="lmeta" id="meta-live-ev"></span></button>
@@ -108,31 +113,22 @@
 <button class="lr" type="button" data-hud="eq"><span class="lc" ></span><span class="li">🌐</span><span class="ll">Earthquakes M4.5+</span><span class="lmeta" id="meta-live-eq"></span></button>
 <button class="lr" type="button" data-extra="navint"><span class="lc"></span><span class="li">🛰</span><span class="ll">Navigation interference (GNSS)</span><span class="lmeta" id="meta-navint"></span></button>
           <div id="more-rows"></div>
-<button class="lr" type="button" disabled title="No open route dataset connected. Chokepoint transit figures are in the Chokepoints layer."><span class="lc"></span><span class="li">—</span><span class="ll">Trade routes</span><span class="lmeta">NOT ADDED</span></button>
-<button class="lr" type="button" disabled title="No public geolocated cyber feed connected."><span class="lc"></span><span class="li">—</span><span class="ll">Cyber security</span><span class="lmeta">NOT ADDED</span></button>
-<button class="lr" type="button" disabled title="No global open water-level feed connected."><span class="lc"></span><span class="li">—</span><span class="ll">Water levels</span><span class="lmeta">NOT ADDED</span></button>
 
           <div class="lsec">Focus</div>
           <button class="lr" type="button" id="btn-nigeria"><span class="li">🇳🇬</span><span class="ll">Nigeria: fly there, filter news</span></button>
-          <div class="lsec">Archive and static reference (not live)</div>
-<button class="lr" type="button" data-layer="ev"><span class="lc" id="lc-ev"></span><span class="li">⚔️</span><span class="ll">Conflicts · live wire</span><span class="lmeta" id="meta-a-ev"><span class="dstate ds-live_feed">LIVE</span></span></button>
-<button class="lr" type="button" data-layer="hm"><span class="lc" id="lc-hm"></span><span class="li">🔥</span><span class="ll">Heatmap · live wire</span><span class="lmeta" id="meta-a-hm"><span class="dstate ds-live_feed">LIVE</span></span></button>
-<button class="lr" type="button" data-layer="ng"><span class="lc" id="lc-ng"></span><span class="li">🇳🇬</span><span class="ll">Nigeria zones · live wire</span><span class="lmeta" id="meta-a-ng"><span class="dstate ds-live_feed">LIVE</span></span></button>
-<button class="lr" type="button" data-layer="bm"><span class="lc" id="lc-bm"></span><span class="li">⭐</span><span class="ll">US Mideast bases · reference</span><span class="lmeta" id="meta-a-bm"><span class="dstate ds-live_feed">LIVE</span></span></button>
-<button class="lr" type="button" data-layer="ol"><span class="lc" id="lc-ol"></span><span class="li">🛢️</span><span class="ll">Oil / gas sites · reference</span><span class="lmeta" id="meta-a-ol"><span class="dstate ds-cached_last_known">REFERENCE</span></span></button>
+          <div class="lsec">Analysis</div>
+          <div id="analysis-rows"></div>
+          <div id="an-body"></div>
+          <div class="lsec">Satellite imagery</div>
+          <button class="lr tab" type="button" data-tab="gdi"><span class="li">🛰</span><span class="ll">Search satellite imagery for a place</span></button>
+          <div class="lsec">Settings</div>
+          <button class="lr" type="button" id="btn-data-modal"><span class="li">⚙</span><span class="ll">Data / keys &amp; shortcuts</span></button>
         </div>
       </section>
-      <section id="an" class="float-panel" aria-label="Analysis" hidden>
-        <div class="fp-head"><span class="fp-title">⬡ ANALYSIS TAGS</span><button type="button" class="mini-btn" id="btn-an-close">✕</button></div>
-        <div class="lsec">Analysis (off by default)</div>
-          <div id="analysis-rows"></div>
-        <div id="an-body"></div>
-      </section>
-      <section id="tz" class="float-panel" aria-label="Theatre Times">
+      <section id="tz" class="float-panel" aria-label="Theatre clocks" hidden>
         <div class="fp-head"><span class="fp-title">⏱ THEATRE TIMES</span><button type="button" id="tz-close" title="Close theatre times" aria-label="Close theatre times">✕</button></div>
         <div class="fp-body" id="tz-list"></div>
       </section>
-      <button type="button" class="tbox" id="tz-open" hidden>⏱ TIMES</button>
       <div class="mbdg"><span class="ldot" id="map-mode-dot"></span><span id="map-mode-label">LOADING</span><button class="mini-btn" id="btn-reset-view" type="button" title="Reset globe view (Esc)">RESET</button></div>
 
       <!-- Tab: Global Data Intelligence -->
@@ -150,14 +146,6 @@
         </div>
       </section>
     </main>
-
-    <!-- Bottom Status Bar -->
-    <footer id="sb">
-      <div id="status-pills" style="display:flex;height:100%;flex-shrink:0"></div>
-      <div id="tw" aria-label="Status ticker">
-        <div class="ticker-track" id="ticker-track"></div>
-      </div>
-    </footer>
   </div>
 
   <div id="legacy" hidden aria-hidden="true">
@@ -213,28 +201,28 @@
     </div>
   </div>
 
-  <script src="file_mode.js?v=live20270102"></script>
-  <script src="config.js?v=live20270102"></script>
-  <script src="data.js?v=live20270102"></script>
-  <script src="fallback_world.js?v=live20270102"></script>
-  <script src="fallback_map.js?v=live20270102"></script>
-  <script src="app.js?v=live20270102"></script>
-  <script src="gdi.js?v=live20270102"></script>
-  <script src="vendor/satellite.min.js?v=live20270102"></script>
-  <script src="space_hud.js?v=live20270102"></script>
-  <script src="layers_hud.js?v=live20270102"></script>
-  <script src="analysis_hud.js?v=live20270102"></script>
-  <script src="news.js?v=live20270102"></script>
-  <script src="hud_live.js?v=live20270102"></script>
-  <script src="topbar.js?v=live20270102"></script>
-  <script src="runtime_data/polish/conflict_briefs.js?v=live20270102"></script>
-  <script src="polish.js?v=live20270102"></script>
-  <script src="x_briefing.js?v=live20270102"></script>
-  <script src="phone_layout.js?v=live20270102"></script>
-  <script src="alliances.js?v=live20270102"></script>
-  <script src="alliances_extra.js?v=live20270102"></script>
-  <script src="news_side.js?v=live20270102"></script>
-  <script src="zoom_fix.js?v=live20270102"></script>
-  <script src="live_snapshot.js?v=live20270102"></script>
+  <script src="file_mode.js?v=arrange20270102"></script>
+  <script src="config.js?v=arrange20270102"></script>
+  <script src="data.js?v=arrange20270102"></script>
+  <script src="fallback_world.js?v=arrange20270102"></script>
+  <script src="fallback_map.js?v=arrange20270102"></script>
+  <script src="app.js?v=arrange20270102"></script>
+  <script src="gdi.js?v=arrange20270102"></script>
+  <script src="vendor/satellite.min.js?v=arrange20270102"></script>
+  <script src="space_hud.js?v=arrange20270102"></script>
+  <script src="layers_hud.js?v=arrange20270102"></script>
+  <script src="analysis_hud.js?v=arrange20270102"></script>
+  <script src="news.js?v=arrange20270102"></script>
+  <script src="hud_live.js?v=arrange20270102"></script>
+  <script src="topbar.js?v=arrange20270102"></script>
+  <script src="runtime_data/polish/conflict_briefs.js?v=arrange20270102"></script>
+  <script src="polish.js?v=arrange20270102"></script>
+  <script src="x_briefing.js?v=arrange20270102"></script>
+  <script src="phone_layout.js?v=arrange20270102"></script>
+  <script src="alliances.js?v=arrange20270102"></script>
+  <script src="alliances_extra.js?v=arrange20270102"></script>
+  <script src="zoom_fix.js?v=arrange20270102"></script>
+  <script src="live_snapshot.js?v=arrange20270102"></script>
+  <script src="arrange.js?v=arrange20270102"></script>
 </body>
 </html>

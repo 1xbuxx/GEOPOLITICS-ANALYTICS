@@ -42,7 +42,6 @@
       : '<div class="empty-state">No current headlines match.</div>');
     $('cc').textContent = `${items.length} / ${dedupe(data.items).length}`;
     if (seenKeys) items.forEach((i) => seenKeys.add(normKey(i.title))); else seenKeys = new Set(items.map((i) => normKey(i.title)));
-    $('sc').textContent = items.length;
   }
 
   function chrome() {
@@ -55,11 +54,6 @@
     const at = data.updated_at || data.fetched_at;
     $('brand-sub').textContent = 'GLOBAL CONFLICT MONITOR';
     $('map-mode-label').innerHTML = `NEWS ${badge(data.data_state)} ${esc(hhmm(at))}`;
-    $('box-news').innerHTML = `NEWS ${badge(data.data_state)}`;
-    $('box-news').title = `updated ${at}`;
-    const ticks = dedupe(data.items).slice(0, 14).map((i) => `<span class="ticker-item">${esc(i.title)} (${esc(i.source_name)}, ${esc(hhmm(i.pub_date))})</span>`).join('');
-    $('ticker-track').innerHTML = `<div class="ticker-group">${ticks}</div><div class="ticker-group" aria-hidden="true">${ticks}</div>`;
-    $('status-pills').innerHTML = `<div class="si"><span class="sl">SOURCES</span><span class="sv vg">${feeds.filter((f) => f.count).length} / ${feeds.length}</span></div>`;
   }
 
   async function load() {
@@ -71,7 +65,6 @@
     } catch {
       if (!data) {
         $('feed').innerHTML = `<div class="empty-state">News wire unavailable ${badge('stale_gap')}. Start node server/index.js.</div>`;
-        $('box-news').innerHTML = `NEWS ${badge('stale_gap')}`;
         return;
       }
       data = { ...data, data_state: 'cached_last_known' };
@@ -80,19 +73,6 @@
     render();
   }
 
-  async function boxStates() {
-    for (const [id, label, url] of [['box-events', 'EVENTS', '/api/live/globe'], ['box-choke', 'CHOKEPOINTS', '/api/layers/chokepoints']]) {
-      try {
-        const d = await (await fetch(url)).json();
-        $(id).innerHTML = `${label} ${badge(d.data_state)}`;
-        const at = d.fetched_at || d.updated_at || d.last_observed_at;
-        $(id).title = at ? `updated ${at}` : d.note || 'never updated';
-      } catch {
-        $(id).innerHTML = `${label} ${badge('stale_gap')}`;
-      }
-    }
-    window.dispatchEvent(new Event('hud:boxes'));
-  }
 
   ['signal-search', 'filter-region', 'filter-source'].forEach((id) => $(id).addEventListener('input', render));
   $('btn-reset-filters').addEventListener('click', () => { focus = null; $('filter-source').value = 'all'; setTimeout(render, 0); });
@@ -101,7 +81,5 @@
   document.addEventListener('hud:focus', (e) => { focus = e.detail; document.getElementById('root').classList.remove('left-collapsed'); bridge.getMap()?.resize(); render(); });
   document.addEventListener('hud:meta', () => data && chrome());
   load();
-  boxStates();
   setInterval(load, 90000);
-  setInterval(boxStates, 5 * 60000);
 })();

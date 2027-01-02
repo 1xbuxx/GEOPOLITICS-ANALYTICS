@@ -31,10 +31,8 @@
     ['internet', 'Internet disruption', '📡', '#e879f9', false, 'pin'],
   ];
   const ORBIT = [
-    ['nasa', 'NASA + partners', '#e879f9', true], ['military', 'Military / recon', '#ff073a', true], ['starlink', 'Starlink', '#e5e7eb', true],
-    ['gnss', 'GNSS (GPS/Galileo/GLONASS/BeiDou)', '#fde047', true], ['weather', 'Weather', '#22d3ee', true], ['eo', 'Earth observation', '#34d399', false],
-    ['sar', 'SAR radar imaging', '#fb923c', false], ['oneweb', 'OneWeb', '#c4b5fd', false], ['iridium', 'Iridium NEXT', '#f9a8d4', false],
-    ['leo', 'All LEO (sample)', '#38bdf8', false], ['meo', 'MEO', '#a3e635', false], ['geo', 'GEO', '#facc15', false],
+    ['military', 'Military / recon', '#ff073a', false], ['eo', 'Earth observation', '#34d399', false],
+    ['sar', 'SAR radar imaging', '#fb923c', false],
   ];
   const layers = new Map([...CORE, ...MORE].map(([id, label, icon, color, on, style]) => [id, { id, label, icon, color, on, style, data: null }]));
   let gnss = null;

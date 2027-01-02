@@ -19,11 +19,8 @@
   sheet.id = 'phone-panels-sheet';
   sheet.setAttribute('aria-label', 'Panels');
   const items = [
-    ['signal', '\u2630 SIGNAL CHAIN'],
+    ['signal', '\u2630 NEWS'],
     ['layers', '\u2b21 LAYERS'],
-    ['theatres', '\u25c8 GLOBAL THEATRES'],
-    ['news', '\u25a4 LIVE NEWS'],
-    ['gdi', '\u25c9 DATA INTEL'],
     ['search', '\u2315 SEARCH'],
   ];
   items.forEach(([k, label]) => {
@@ -56,7 +53,6 @@
     root.classList.add('phone-closed');
     setSignal(false);
     if ($('lp') && !$('lp').hidden) $('box-layers')?.click();
-    if ($('tz') && !$('tz').hidden) $('tz-close')?.click();
     if ($('xb-panel') && !$('xb-panel').hidden) $('xb-close')?.click();
     btn.setAttribute('aria-expanded', 'false');
     btn.setAttribute('aria-label', 'Open panels');
@@ -78,8 +74,6 @@
     const st = {
       signal: !root.classList.contains('left-collapsed'),
       layers: $('lp') && !$('lp').hidden,
-      theatres: $('tz') && !$('tz').hidden,
-      news: $('xb-panel') && !$('xb-panel').hidden,
       search: root.classList.contains('phone-search'),
     };
     sheet.querySelectorAll('button').forEach((b) => b.classList.toggle('on', !!st[b.dataset.panel]));
@@ -97,13 +91,6 @@
     const k = b.dataset.panel;
     if (k === 'signal') setSignal(root.classList.contains('left-collapsed'));
     if (k === 'layers') { if ($('lp')?.hidden) setSignal(false); $('box-layers')?.click(); }
-    if (k === 'theatres') {
-      const tz = $('tz');
-      if (tz?.hidden) { setSignal(false); $('tz-open')?.click(); if (tz.hidden) $('tz-close')?.click(); }
-      else $('tz-close')?.click();
-    }
-    if (k === 'news') { setSignal(false); $('box-briefing')?.click(); }
-    if (k === 'gdi') { document.querySelector('.tbox.tab[data-tab="gdi"]')?.click(); }
     if (k === 'search') {
       const open = !root.classList.contains('phone-search');
       if (open) setSignal(false);

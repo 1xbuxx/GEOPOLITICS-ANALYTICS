@@ -39,7 +39,7 @@
   if (window.innerWidth <= 1100) lp.hidden = true;
   const tz = document.getElementById('tz');
   const tzOpen = document.getElementById('tz-open');
-  const setTz = (show) => { tz.hidden = !show; tzOpen.hidden = show; };
+  const setTz = (show) => { tz.hidden = !show; if (tzOpen) tzOpen.hidden = show; };
   document.getElementById('tz-close').addEventListener('click', (e) => { e.stopPropagation(); setTz(false); });
-  tzOpen.addEventListener('click', () => setTz(true));
+  tzOpen?.addEventListener('click', () => setTz(true));
 })();

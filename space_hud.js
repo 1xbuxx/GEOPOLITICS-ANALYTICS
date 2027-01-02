@@ -198,37 +198,6 @@
       for (const s of m.sats) {
         if (!s.u) continue;
         const p = project(s.u, s.h);
-        const foot = project(s.u, 0);
-        if (p && foot) {
-          // Torch-like beam: narrow at the satellite, widening toward the ground. Steady, no pulsing.
-          const dx = foot[0] - p[0];
-          const dy = foot[1] - p[1];
-          const len = Math.hypot(dx, dy) || 1;
-          const w = dense ? 2.2 : 4.2;
-          const nx = (-dy / len) * w;
-          const ny = (dx / len) * w;
-          const beamA = dense ? 0.07 : m.sats.length > 150 ? 0.1 : 0.18;
-          const grad = ctx.createLinearGradient(p[0], p[1], foot[0], foot[1]);
-          grad.addColorStop(0, m.color);
-          grad.addColorStop(1, m.color);
-          ctx.globalAlpha = beamA;
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.moveTo(p[0], p[1]);
-          ctx.lineTo(foot[0] + nx, foot[1] + ny);
-          ctx.lineTo(foot[0] - nx, foot[1] - ny);
-          ctx.closePath();
-          ctx.fill();
-          // Ground footprint: small, faint, steady ring with a clear thin outline so it reads as a footprint, not an alarm.
-          ctx.beginPath();
-          ctx.ellipse(foot[0], foot[1], w, w * 0.45, 0, 0, 7);
-          ctx.globalAlpha = dense ? 0.05 : 0.1;
-          ctx.fill();
-          ctx.globalAlpha = dense ? 0.28 : 0.55;
-          ctx.strokeStyle = m.color;
-          ctx.lineWidth = 0.9;
-          ctx.stroke();
-        }
         if (!p) continue;
         if (s.tu) line([project(s.tu, s.th), p], m.color, dense ? 0.7 : 1, dense ? 0.25 : 0.4);
         drawIcon(p[0], p[1], m.color, dense ? 0.62 : 0.9);
@@ -237,40 +206,6 @@
           ctx.font = '10px "IBM Plex Mono", monospace';
           if (s.name === 'International Space Station' || s.name === 'Hubble') ctx.fillText(s.name === 'Hubble' ? 'HST' : 'ISS', p[0] + 8, p[1] - 5);
         }
-      }
-    }
-
-    if (selected?.sat?.u) {
-      // Selected satellite: translucent blue viewing cone down to its ground point.
-      const s = selected.sat;
-      const p = project(s.u, s.h);
-      const foot = project(s.u, 0);
-      if (p && foot) {
-        const dx = foot[0] - p[0];
-        const dy = foot[1] - p[1];
-        const len = Math.hypot(dx, dy) || 1;
-        const w = Math.max(14, Math.min(46, len * 0.55));
-        const nx = (-dy / len) * w;
-        const ny = (dx / len) * w;
-        const grad = ctx.createLinearGradient(p[0], p[1], foot[0], foot[1]);
-        grad.addColorStop(0, 'rgba(56,189,248,0.55)');
-        grad.addColorStop(1, 'rgba(56,189,248,0.12)');
-        ctx.globalAlpha = 1;
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.moveTo(p[0], p[1]);
-        ctx.lineTo(foot[0] + nx, foot[1] + ny);
-        ctx.lineTo(foot[0] - nx, foot[1] - ny);
-        ctx.closePath();
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(125,211,252,0.8)';
-        ctx.lineWidth = 1;
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.ellipse(foot[0], foot[1], w, w * 0.45, 0, 0, 7);
-        ctx.fillStyle = 'rgba(56,189,248,0.22)';
-        ctx.fill();
-        ctx.stroke();
       }
     }
 
@@ -523,15 +458,7 @@
 
   // Hover label for satellites.
   let tip = null;
-  function hoverSat(point) {
-    const best = nearest(point, 11);
-    if (!best) { hoverSatEnd(); return false; }
-    const map = bridge.getMap();
-    if (!tip) tip = new mapboxgl.Popup({ closeButton: false, closeOnClick: false, className: 'sat-tip', offset: 12 });
-    const lngLat = best.s.pos ? [best.s.pos.lon, best.s.pos.lat] : map.getCenter();
-    tip.setLngLat(lngLat).setHTML('<b>' + esc(best.s.name) + '</b> · ' + esc(best.m.title) + '<br><small>NORAD ' + esc(best.s.id) + ' · click for details</small>').addTo(map);
-    return true;
-  }
+  function hoverSat() { return false; }
   function hoverSatEnd() { if (tip) { tip.remove(); } }
 
   // ---------- Loading ----------
