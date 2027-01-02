@@ -221,7 +221,7 @@
       m.addLayer({ id: 'al-orgs-hq', type: 'circle', source: 'al-orgs', filter: ['all', ['==', ['get', 'branch'], 0], ['==', ['get', 'grp'], 0]], paint: { 'circle-radius': 5.5, 'circle-color': ['get', 'color'], 'circle-stroke-color': '#0b0f19', 'circle-stroke-width': 1.5 } });
       m.addLayer({ id: 'al-orgs-branch', type: 'circle', source: 'al-orgs', filter: ['==', ['get', 'branch'], 1], paint: { 'circle-radius': 3.5, 'circle-color': '#0b0f19', 'circle-stroke-color': ['get', 'color'], 'circle-stroke-width': 2 } });
       m.addLayer({ id: 'al-orgs-group', type: 'circle', source: 'al-orgs', filter: ['==', ['get', 'grp'], 1], paint: { 'circle-radius': 6.5, 'circle-color': '#ef4444', 'circle-opacity': 0.85, 'circle-stroke-color': '#fecaca', 'circle-stroke-width': 2 } });
-      m.addLayer({ id: 'al-orgs-label', type: 'symbol', source: 'al-orgs', layout: { 'text-field': ['get', 'short'], 'text-size': 10, 'text-offset': [0, 0.9], 'text-anchor': 'top', 'text-font': ['Open Sans Regular'], 'text-optional': true }, paint: { 'text-color': '#f8fafc', 'text-halo-color': '#0b0f19', 'text-halo-width': 1.4 } });
+      m.addLayer({ id: 'al-orgs-label', type: 'symbol', source: 'al-orgs', layout: { 'text-field': ['get', 'short'], 'text-size': 10, 'text-offset': [0, 0.9], 'text-anchor': 'top', 'text-font': ['DIN Pro Medium', 'Arial Unicode MS Regular'], 'text-optional': true }, paint: { 'text-color': '#f8fafc', 'text-halo-color': '#0b0f19', 'text-halo-width': 1.4 } });
     }
     for (const id of ['al-orgs-hq', 'al-orgs-branch', 'al-orgs-group', 'al-orgs-label']) m.setLayoutProperty(id, 'visibility', orgMode ? 'visible' : 'none');
     renderOrgLegend();

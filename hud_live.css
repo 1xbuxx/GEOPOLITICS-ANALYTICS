@@ -7,7 +7,7 @@
 #hud-live-feed{max-height:42%;overflow-y:auto;flex-shrink:0;border-bottom:1px solid var(--border)}
 .hud-h{display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:9px;padding:4px 8px}
 .hud-note{font-size:8.5px;color:var(--dim);padding:3px 8px}
-.maplibregl-popup-content a{color:var(--t)}
+.mapboxgl-popup-content a{color:var(--t)}
 #radar-map,#sat-map{min-height:380px;flex:1;position:relative}
 .hud-split{display:flex;gap:8px;min-height:400px;margin-bottom:12px}
 .hud-side{width:250px;overflow-y:auto;max-height:520px;font-size:9px}

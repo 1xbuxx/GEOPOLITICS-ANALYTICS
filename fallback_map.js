@@ -358,7 +358,7 @@
     api = bridge || null;
     injectCss();
     try { if (bridge && bridge.getMap && bridge.getMap()) bridge.getMap().remove(); } catch {}
-    el.querySelectorAll('.maplibregl-canvas-container, .maplibregl-control-container, .maplibregl-ctrl, canvas').forEach((n) => n.remove());
+    el.querySelectorAll('.mapboxgl-canvas-container, .mapboxgl-control-container, .mapboxgl-ctrl, canvas').forEach((n) => n.remove());
     root = document.createElement('div');
     root.className = 'flat-map';
     root.setAttribute('role', 'region');

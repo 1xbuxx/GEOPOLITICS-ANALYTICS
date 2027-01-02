@@ -1,6 +1,9 @@
 // Runtime configuration for OSINT HUD.
-// Map: MapLibre GL with free tile sources — no access token needed.
+// Security note: Restrict your Mapbox public token by allowed URLs/referrers
+// in your Mapbox account dashboard (https://account.mapbox.com/access-tokens/).
 window.OSINT_CONFIG = {
+  // Put your own Mapbox public token here.
+  mapboxToken: '',
   defaultStyle: 'satellite',
   defaultCenter: [20, 15],
   defaultZoom: 2,

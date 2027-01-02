@@ -20,7 +20,7 @@
     if (!canvas) { box.hidden = true; return; }
     const alliance = document.body.classList.contains('alliance-mode');
     // The built-in Mapbox buttons stay where they are, unless they are hidden or covered; then these take over.
-    const native = document.querySelector('#map .maplibregl-ctrl-bottom-right .maplibregl-ctrl-group');
+    const native = document.querySelector('#map .mapboxgl-ctrl-bottom-right .mapboxgl-ctrl-group');
     const nr = rect(native);
     let nativeOk = false;
     if (nr) {

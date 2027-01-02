@@ -9,7 +9,7 @@
 #al-ui .al-chip { background: rgba(20,24,32,.9); color: #d6dde3; border: 1px solid #343a40; border-radius: 10px; padding: 2px 7px; font-size: 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
 #al-ui .al-chip.on { border-color: #38bdf8; color: #7dd3fc; }
 #al-ui .al-chip .al-sw { width: 9px; height: 9px; border-radius: 50%; }
-.al-card-popup .maplibregl-popup-content { max-height: 60vh; overflow-y: auto; }
+.al-card-popup .mapboxgl-popup-content { max-height: 60vh; overflow-y: auto; }
 .al-card-title { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
 .al-card dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 8px; margin: 0; }
 .al-card dt { color: #7dd3fc; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; padding-top: 2px; }

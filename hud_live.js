@@ -159,7 +159,7 @@
       // Still holding, but no longer moving: treat as resting and keep spinning.
       if (dragging && pressed && performance.now() - lastMoveAt > 350) dragging = false;
       const idle = !dragging && !map.isEasing() && map.getZoom() < MAX_ROTATE_ZOOM
-        && !document.querySelector('#map .maplibregl-popup:not(.sat-tip):not(.cz-tip)') && !document.querySelector('.tv.show:not(#tv-map)');
+        && !document.querySelector('#map .mapboxgl-popup:not(.sat-tip):not(.cz-tip)') && !document.querySelector('.tv.show:not(#tv-map)');
       if (idle) {
         if (pressed && performance.now() - lastMoveAt < 700) { requestAnimationFrame(step); return; }
         const c = map.getCenter();
@@ -173,7 +173,7 @@
   // ---------- Popups ----------
   function openPopup(lngLat, html) {
     popup?.remove();
-    popup = new maplibregl.Popup({ closeButton: true, maxWidth: '320px' }).setLngLat(lngLat).setHTML(html).addTo(bridge.getMap());
+    popup = new mapboxgl.Popup({ closeButton: true, maxWidth: '320px' }).setLngLat(lngLat).setHTML(html).addTo(bridge.getMap());
   }
 
   function handleClick(e) {

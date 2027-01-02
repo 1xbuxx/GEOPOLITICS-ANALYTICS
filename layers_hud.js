@@ -173,7 +173,7 @@
     const title = id === 'navint' ? `Navigation interference: ${f.properties.level}` : f.properties.name;
     const detail = id === 'navint' ? `${f.properties.bad} of ${f.properties.good + f.properties.bad} aircraft reported low accuracy on ${gnss.interference.dataset_date}. Not confirmed spoofing.` : f.properties.detail;
     popup?.remove();
-    popup = new maplibregl.Popup({ maxWidth: '300px' }).setLngLat(f.geometry.type === 'Point' ? f.geometry.coordinates : e.lngLat)
+    popup = new mapboxgl.Popup({ maxWidth: '300px' }).setLngLat(f.geometry.type === 'Point' ? f.geometry.coordinates : e.lngLat)
       .setHTML(`<div class="pt">${esc(title)} ${badge(state.data_state)}</div><div class="pd">${esc(detail)}<br><small>${esc(state.source)}${state.fetched_at ? ' · ' + esc(age(state.fetched_at)) : ''}</small></div>`).addTo(map);
     return true;
   }

@@ -5,20 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OSINT HUD — Global Conflict Monitor</title>
   <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
-  <link href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css" rel="stylesheet" />
-  <link href="styles.css?v=maplibre20270102" rel="stylesheet" />
-  <link href="gdi.css?v=maplibre20270102" rel="stylesheet" />
-  <link href="hud_live.css?v=maplibre20270102" rel="stylesheet" />
-  <link href="layers.css?v=maplibre20270102" rel="stylesheet" />
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.2.0/mapbox-gl.css" rel="stylesheet" />
+  <link href="styles.css?v=mapboxrestore20270102" rel="stylesheet" />
+  <link href="gdi.css?v=mapboxrestore20270102" rel="stylesheet" />
+  <link href="hud_live.css?v=mapboxrestore20270102" rel="stylesheet" />
+  <link href="layers.css?v=mapboxrestore20270102" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link href="polish.css?v=maplibre20270102" rel="stylesheet" />
-  <link href="x_briefing.css?v=maplibre20270102" rel="stylesheet" />
-  <link href="phone_layout.css?v=maplibre20270102" rel="stylesheet" />
-  <link href="alliances.css?v=maplibre20270102" rel="stylesheet" />
-  <link href="alliances_extra.css?v=maplibre20270102" rel="stylesheet" />
-  <link href="news_side.css?v=maplibre20270102" rel="stylesheet" />
-  <link href="zoom_fix.css?v=maplibre20270102" rel="stylesheet" />
-  <script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
+  <link href="polish.css?v=mapboxrestore20270102" rel="stylesheet" />
+  <link href="x_briefing.css?v=mapboxrestore20270102" rel="stylesheet" />
+  <link href="phone_layout.css?v=mapboxrestore20270102" rel="stylesheet" />
+  <link href="alliances.css?v=mapboxrestore20270102" rel="stylesheet" />
+  <link href="alliances_extra.css?v=mapboxrestore20270102" rel="stylesheet" />
+  <link href="news_side.css?v=mapboxrestore20270102" rel="stylesheet" />
+  <link href="zoom_fix.css?v=mapboxrestore20270102" rel="stylesheet" />
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.2.0/mapbox-gl.js"></script>
 </head>
 <body>
   <div id="root">
@@ -206,35 +206,35 @@
         <div class="modal-section">
           <div class="modal-label">CONFIGURATION &amp; SECURITY NOTE</div>
           <div style="font-size:8.5px;color:var(--dim);line-height:1.5">
-            Map renders free with MapLibre GL (no token). Runtime settings (GDELT query templates, refresh interval) live in <code>config.js</code>. Panels derive live from the verified news wire; reference geography lives in <code>data.js</code>.
+            Runtime settings (Mapbox token, GDELT query templates, refresh interval) live in <code>config.js</code>. Restrict your public Mapbox token by URL referrer before deploying publicly. Panels derive live from the verified news wire; reference geography lives in <code>data.js</code>.
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="file_mode.js?v=maplibre20270102"></script>
-  <script src="config.js?v=maplibre20270102"></script>
-  <script src="data.js?v=maplibre20270102"></script>
-  <script src="fallback_world.js?v=maplibre20270102"></script>
-  <script src="fallback_map.js?v=maplibre20270102"></script>
-  <script src="app.js?v=maplibre20270102"></script>
-  <script src="gdi.js?v=maplibre20270102"></script>
-  <script src="vendor/satellite.min.js?v=maplibre20270102"></script>
-  <script src="space_hud.js?v=maplibre20270102"></script>
-  <script src="layers_hud.js?v=maplibre20270102"></script>
-  <script src="analysis_hud.js?v=maplibre20270102"></script>
-  <script src="news.js?v=maplibre20270102"></script>
-  <script src="hud_live.js?v=maplibre20270102"></script>
-  <script src="topbar.js?v=maplibre20270102"></script>
-  <script src="runtime_data/polish/conflict_briefs.js?v=maplibre20270102"></script>
-  <script src="polish.js?v=maplibre20270102"></script>
-  <script src="x_briefing.js?v=maplibre20270102"></script>
-  <script src="phone_layout.js?v=maplibre20270102"></script>
-  <script src="alliances.js?v=maplibre20270102"></script>
-  <script src="alliances_extra.js?v=maplibre20270102"></script>
-  <script src="news_side.js?v=maplibre20270102"></script>
-  <script src="zoom_fix.js?v=maplibre20270102"></script>
-  <script src="live_snapshot.js?v=maplibre20270102"></script>
+  <script src="file_mode.js?v=mapboxrestore20270102"></script>
+  <script src="config.js?v=mapboxrestore20270102"></script>
+  <script src="data.js?v=mapboxrestore20270102"></script>
+  <script src="fallback_world.js?v=mapboxrestore20270102"></script>
+  <script src="fallback_map.js?v=mapboxrestore20270102"></script>
+  <script src="app.js?v=mapboxrestore20270102"></script>
+  <script src="gdi.js?v=mapboxrestore20270102"></script>
+  <script src="vendor/satellite.min.js?v=mapboxrestore20270102"></script>
+  <script src="space_hud.js?v=mapboxrestore20270102"></script>
+  <script src="layers_hud.js?v=mapboxrestore20270102"></script>
+  <script src="analysis_hud.js?v=mapboxrestore20270102"></script>
+  <script src="news.js?v=mapboxrestore20270102"></script>
+  <script src="hud_live.js?v=mapboxrestore20270102"></script>
+  <script src="topbar.js?v=mapboxrestore20270102"></script>
+  <script src="runtime_data/polish/conflict_briefs.js?v=mapboxrestore20270102"></script>
+  <script src="polish.js?v=mapboxrestore20270102"></script>
+  <script src="x_briefing.js?v=mapboxrestore20270102"></script>
+  <script src="phone_layout.js?v=mapboxrestore20270102"></script>
+  <script src="alliances.js?v=mapboxrestore20270102"></script>
+  <script src="alliances_extra.js?v=mapboxrestore20270102"></script>
+  <script src="news_side.js?v=mapboxrestore20270102"></script>
+  <script src="zoom_fix.js?v=mapboxrestore20270102"></script>
+  <script src="live_snapshot.js?v=mapboxrestore20270102"></script>
 </body>
 </html>
