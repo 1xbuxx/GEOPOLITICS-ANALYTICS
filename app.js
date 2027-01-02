@@ -396,8 +396,8 @@
 
   function webglAvailable() {
     try {
-      if (typeof window.mapboxgl !== 'undefined' && typeof mapboxgl.supported === 'function') {
-        return mapboxgl.supported();
+      if (typeof window.maplibregl !== 'undefined' && typeof maplibregl.supported === 'function') {
+        return maplibregl.supported();
       }
       const c = document.createElement('canvas');
       return !!(c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl'));
@@ -577,15 +577,26 @@
     });
 
     try {
-      map.setFog({
-        color: 'rgb(2,8,20)',
-        'high-color': 'rgb(5,12,30)',
-        'horizon-blend': 0.02,
-        'space-color': 'rgb(2,4,12)',
-        'star-intensity': 0.9,
-      });
+      // Free DEM terrain (AWS Terrarium tiles) + globe sky. No token.
+      if (!map.getSource('dem')) {
+        map.addSource('dem', {
+          type: 'raster-dem',
+          tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
+          encoding: 'terrarium',
+          tileSize: 256,
+          maxzoom: 15,
+          attribution: 'Terrain: Mapzen/AWS Terrarium (SRTM, Copernicus EU-DEM)',
+        });
+      }
+      if (!map.getLayer('hillshade')) {
+        const firstSymbol = (map.getStyle().layers || []).find((l) => l.type === 'symbol');
+        map.addLayer({ id: 'hillshade', type: 'hillshade', source: 'dem', paint: { 'hillshade-exaggeration': 0.35, 'hillshade-shadow-color': '#0a1420' } }, firstSymbol && firstSymbol.id);
+      }
+      map.setTerrain({ source: 'dem', exaggeration: state.style === 'terrain' ? 1.4 : 1.0 });
+      if (map.setProjection) map.setProjection({ type: 'globe' });
+      if (map.setSky) map.setSky({ 'sky-color': '#020814', 'horizon-color': '#0a1a30', 'fog-color': '#020814', 'sky-horizon-blend': 0.4, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.8, 'atmosphere-blend': 0.6 });
     } catch {
-      // Ignore fog errors on styles that do not support it
+      // Terrain/sky are enhancements; base map must still render.
     }
 
     mapReady = true;
@@ -652,7 +663,7 @@
     });
     wrap.appendChild(zBtn);
 
-    activePopup = new mapboxgl.Popup({ closeButton: true, maxWidth: '300px' })
+    activePopup = new maplibregl.Popup({ closeButton: true, maxWidth: '300px' })
       .setLngLat(lngLat)
       .setDOMContent(wrap)
       .addTo(map);
@@ -698,7 +709,7 @@
       btn.addEventListener('click', () => map.flyTo({ center: e.lngLat, zoom: 7, speed: 1.2 }));
       wrap.appendChild(btn);
 
-      activePopup = new mapboxgl.Popup({ closeButton: true, maxWidth: '220px' })
+      activePopup = new maplibregl.Popup({ closeButton: true, maxWidth: '220px' })
         .setLngLat(e.lngLat)
         .setDOMContent(wrap)
         .addTo(map);
@@ -714,26 +725,20 @@
   }
 
   function initMap() {
-    if (typeof window.mapboxgl === 'undefined') {
-      showMapFallback('Mapbox GL JS could not load (check internet connection or script blockers).');
+    if (typeof window.maplibregl === 'undefined') {
+      showMapFallback('MapLibre GL JS could not load (check internet connection or script blockers).');
       return;
     }
-    if (!CFG.mapboxToken) {
-      showMapFallback('No Mapbox access token found in config.js.');
-      return;
-    }
-
     if (!webglAvailable()) {
       showMapFallback('Failed to initialize WebGL.');
       return;
     }
 
     try {
-      mapboxgl.accessToken = CFG.mapboxToken;
       const styles = DATA.mapStyles || {};
-      map = new mapboxgl.Map({
+      map = new maplibregl.Map({
         container: 'map',
-        style: styles[state.style] || styles.satellite || 'mapbox://styles/mapbox/satellite-streets-v12',
+        style: styles[state.style] || styles.satellite,
         center: CFG.defaultCenter || [20, 15],
         zoom: CFG.defaultZoom ?? 2,
         projection: 'globe',
@@ -743,14 +748,14 @@
         maxTileCacheSize: 60,
         pixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
       });
-      map.addControl(new mapboxgl.NavigationControl({ showCompass: true, visualizePitch: true }), 'bottom-right');
+      map.addControl(new maplibregl.NavigationControl({ showCompass: true, visualizePitch: true }), 'bottom-right');
 
       map.on('style.load', () => {
         addAllDataLayers();
       });
       map.on('error', (err) => {
         const msg = String(err?.error?.message || err?.message || err || '');
-        console.warn('Mapbox error:', msg);
+        console.warn('MapLibre error:', msg);
         if (/webgl/i.test(msg) && !mapReady) showMapFallback(msg);
       });
       const glCanvas = map.getCanvas();
@@ -771,7 +776,7 @@
       bindMapInteractions();
     } catch (err) {
       console.error('Map initialization failed:', err);
-      showMapFallback(err.message || 'Failed to initialize Mapbox globe.');
+      showMapFallback(err.message || 'Failed to initialize MapLibre globe.');
     }
   }
 
@@ -1066,7 +1071,7 @@
         renderAll();
         if (map) {
           mapReady = false;
-          map.setStyle((DATA.mapStyles || {})[state.style] || 'mapbox://styles/mapbox/satellite-streets-v12');
+          map.setStyle((DATA.mapStyles || {})[state.style] || (DATA.mapStyles || {}).satellite);
         }
         showDataMsg('Custom snapshot imported and saved locally.', true);
       } catch (err) {
@@ -1083,7 +1088,7 @@
     renderAll();
     if (map) {
       mapReady = false;
-      map.setStyle((DATA.mapStyles || {})[state.style] || 'mapbox://styles/mapbox/satellite-streets-v12');
+      map.setStyle((DATA.mapStyles || {})[state.style] || (DATA.mapStyles || {}).satellite);
     }
     showDataMsg('Reverted to built-in data.js snapshot.', true);
   }
@@ -1305,7 +1310,7 @@
       switchTab('map');
       renderStacLayer();
       if (map && features.length) {
-        const bounds = new mapboxgl.LngLatBounds();
+        const bounds = new maplibregl.LngLatBounds();
         const addCoords = (c) => {
           if (typeof c[0] === 'number' && typeof c[1] === 'number') bounds.extend([c[0], c[1]]);
           else if (Array.isArray(c)) c.forEach(addCoords);

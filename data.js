@@ -11,11 +11,34 @@ window.OSINT_SNAPSHOT = {
     tickerStatus: [{label:'MODE',value:'LIVE WIRE',tone:'vg'}],
   },
 
+  // Free MapLibre styles — no token. Satellite/terrain are inline raster styles.
   mapStyles: {
-    satellite: 'mapbox://styles/mapbox/satellite-streets-v12',
-    dark: 'mapbox://styles/mapbox/dark-v11',
-    street: 'mapbox://styles/mapbox/streets-v12',
-    terrain: 'mapbox://styles/mapbox/outdoors-v12',
+    satellite: {
+      version: 8,
+      glyphs: 'https://basemaps.cartocdn.com/fonts/{fontstack}/{range}.pbf',
+      sources: {
+        imagery: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 18, attribution: 'Esri, Maxar, Earthstar Geographics' },
+        labels: { type: 'raster', tiles: ['https://basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}.png'], tileSize: 256, maxzoom: 18, attribution: '© OpenStreetMap contributors © CARTO' },
+      },
+      layers: [
+        { id: 'imagery', type: 'raster', source: 'imagery' },
+        { id: 'labels', type: 'raster', source: 'labels' },
+      ],
+    },
+    dark: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
+    street: 'https://tiles.openfreemap.org/styles/liberty',
+    terrain: {
+      version: 8,
+      glyphs: 'https://basemaps.cartocdn.com/fonts/{fontstack}/{range}.pbf',
+      sources: {
+        imagery: { type: 'raster', tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'], tileSize: 256, maxzoom: 18, attribution: 'Esri, Maxar, Earthstar Geographics' },
+        labels: { type: 'raster', tiles: ['https://basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}.png'], tileSize: 256, maxzoom: 18, attribution: '© OpenStreetMap contributors © CARTO' },
+      },
+      layers: [
+        { id: 'imagery', type: 'raster', source: 'imagery' },
+        { id: 'labels', type: 'raster', source: 'labels' },
+      ],
+    },
   },
 
   timezones: [

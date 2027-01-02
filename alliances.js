@@ -169,7 +169,7 @@
     for (const id of ['al-fill', 'al-fill-multi', 'al-line']) if (m.getLayer(id)) m.setLayoutProperty(id, 'visibility', 'visible');
     const labels = { type: 'FeatureCollection', features: DATA[k].map((a) => ({ type: 'Feature', properties: { label: a.name, color: a.color }, geometry: { type: 'Point', coordinates: a.at } })) };
     upsert(m, 'al-labels', labels);
-    if (!m.getLayer('al-label')) m.addLayer({ id: 'al-label', type: 'symbol', source: 'al-labels', layout: { 'text-field': ['get', 'label'], 'text-size': 15, 'text-font': ['DIN Pro Bold', 'Arial Unicode MS Bold'], 'text-allow-overlap': true }, paint: { 'text-color': '#ffffff', 'text-halo-color': ['get', 'color'], 'text-halo-width': 3 } });
+    if (!m.getLayer('al-label')) m.addLayer({ id: 'al-label', type: 'symbol', source: 'al-labels', layout: { 'text-field': ['get', 'label'], 'text-size': 15, 'text-font': ['Open Sans Bold'], 'text-allow-overlap': true }, paint: { 'text-color': '#ffffff', 'text-halo-color': ['get', 'color'], 'text-halo-width': 3 } });
     m.setLayoutProperty('al-label', 'visibility', 'visible');
     drawNight();
     await drawTradeLinks(k === 'economic');
@@ -254,7 +254,7 @@
     const lon = e.lngLat.lng;
     const localMin = ((now.getUTCHours() * 60 + now.getUTCMinutes() + Math.round(lon * 4)) % 1440 + 1440) % 1440;
     const lt = String(Math.floor(localMin / 60)).padStart(2, '0') + ':' + String(localMin % 60).padStart(2, '0');
-    popup = new mapboxgl.Popup({ className: 'al-popup', maxWidth: '280px' }).setLngLat(e.lngLat)
+    popup = new maplibregl.Popup({ className: 'al-popup', maxWidth: '280px' }).setLngLat(e.lngLat)
       .setHTML('<b>' + name + '</b><br>' + (kind === 'military' ? 'Military' : 'Economic') + ' alliance' + (ms.length > 1 ? 's' : '') + ': ' + ms.map((a) => '<span style="color:' + a.color + '">●</span> ' + a.name).join(', ') + '<br><small>Approx. solar local time ' + lt + '</small>').addTo(m);
   }
 

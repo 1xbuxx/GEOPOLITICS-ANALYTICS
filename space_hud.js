@@ -498,7 +498,7 @@
     setTrack(o.ground);
     loadSatcat();
     popup?.remove();
-    popup = new mapboxgl.Popup({ maxWidth: '380px', className: 'sat-card', closeButton: true, offset: 14 }).setLngLat(s.pos ? [s.pos.lon, s.pos.lat] : map.getCenter()).setHTML(cardHtml(s, m, o)).addTo(map);
+    popup = new maplibregl.Popup({ maxWidth: '380px', className: 'sat-card', closeButton: true, offset: 14 }).setLngLat(s.pos ? [s.pos.lon, s.pos.lat] : map.getCenter()).setHTML(cardHtml(s, m, o)).addTo(map);
     popup.on('close', clearSelection);
   }
 
@@ -527,7 +527,7 @@
     const best = nearest(point, 11);
     if (!best) { hoverSatEnd(); return false; }
     const map = bridge.getMap();
-    if (!tip) tip = new mapboxgl.Popup({ closeButton: false, closeOnClick: false, className: 'sat-tip', offset: 12 });
+    if (!tip) tip = new maplibregl.Popup({ closeButton: false, closeOnClick: false, className: 'sat-tip', offset: 12 });
     const lngLat = best.s.pos ? [best.s.pos.lon, best.s.pos.lat] : map.getCenter();
     tip.setLngLat(lngLat).setHTML('<b>' + esc(best.s.name) + '</b> · ' + esc(best.m.title) + '<br><small>NORAD ' + esc(best.s.id) + ' · click for details</small>').addTo(map);
     return true;

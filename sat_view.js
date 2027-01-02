@@ -53,29 +53,20 @@
   }
 
   function initSatMap() {
-    if (satMap || typeof window.mapboxgl === 'undefined') return;
-    const token = window.OSINT_CONFIG?.mapboxToken;
-    if (!token) return;
-    mapboxgl.accessToken = token;
+    if (satMap || typeof window.maplibregl === 'undefined') return;
 
-    satMap = new mapboxgl.Map({
+    satMap = new maplibregl.Map({
       container: 'sat-map',
-      style: 'mapbox://styles/mapbox/dark-v11',
+      style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
       center: [20, 15],
       zoom: 2.2,
       projection: 'globe',
     });
-    satMap.addControl(new mapboxgl.NavigationControl({ showCompass: true }), 'bottom-right');
+    satMap.addControl(new maplibregl.NavigationControl({ showCompass: true }), 'bottom-right');
 
     satMap.on('load', () => {
       try {
-        satMap.setFog({
-          color: 'rgb(2,8,20)',
-          'high-color': 'rgb(5,12,30)',
-          'horizon-blend': 0.02,
-          'space-color': 'rgb(2,4,12)',
-          'star-intensity': 0.9,
-        });
+        if (satMap.setSky) satMap.setSky({ 'sky-color': '#020814', 'horizon-color': '#0a1a30', 'fog-color': '#020814', 'atmosphere-blend': 0.6 });
       } catch { /* ignore */ }
 
       applyGibsLayer();

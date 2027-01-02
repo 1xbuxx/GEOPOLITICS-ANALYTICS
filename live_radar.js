@@ -33,18 +33,15 @@
   }
 
   function initRadarMap() {
-    if (radarMap || typeof window.mapboxgl === 'undefined') return;
-    const token = window.OSINT_CONFIG?.mapboxToken;
-    if (!token) return;
-    mapboxgl.accessToken = token;
+    if (radarMap || typeof window.maplibregl === 'undefined') return;
 
-    radarMap = new mapboxgl.Map({
+    radarMap = new maplibregl.Map({
       container: 'radar-map',
-      style: 'mapbox://styles/mapbox/dark-v11',
+      style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
       center: [15, 28],
       zoom: 2.1,
     });
-    radarMap.addControl(new mapboxgl.NavigationControl({ showCompass: true }), 'bottom-right');
+    radarMap.addControl(new maplibregl.NavigationControl({ showCompass: true }), 'bottom-right');
 
     radarMap.on('load', () => {
       radarMap.addSource('radar-ac', {
@@ -84,7 +81,7 @@
           'text-field': ['get', 'callsign'],
           'text-size': 10,
           'text-offset': [0, 1.2],
-          'text-font': ['Open Sans Semibold', 'Arial Unicode MS Bold'],
+          'text-font': ['Open Sans Bold'],
         },
         paint: {
           'text-color': '#b7d7cc',
@@ -120,7 +117,7 @@
         Speed: <strong>${ac.speed_kt !== null && ac.speed_kt !== undefined ? ac.speed_kt + ' kt' : '—'}</strong> · Heading: <strong>${esc(ac.track)}°</strong><br />
         Squawk: <strong>${esc(ac.squawk || '—')}</strong> · Age: ${ac.seen_s ?? '—'}s
       </div>`;
-    radarPopup = new mapboxgl.Popup({ closeButton: true, maxWidth: '260px' })
+    radarPopup = new maplibregl.Popup({ closeButton: true, maxWidth: '260px' })
       .setLngLat(coords)
       .setDOMContent(div)
       .addTo(radarMap);

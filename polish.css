@@ -67,7 +67,7 @@ button.tbox:hover,.tbox.on{background:#0b1a10;color:var(--g);border-color:var(--
 .th-clocks .tzr{font-size:10px;margin:0}
 
 /* Map popups */
-.mapboxgl-popup-content{background:rgba(12,13,15,.97)!important;border:1px solid var(--border-hi)!important;border-radius:5px!important;font-family:var(--sans)!important;font-size:12px!important;padding:10px 12px!important}
+.maplibregl-popup-content{background:rgba(12,13,15,.97)!important;border:1px solid var(--border-hi)!important;border-radius:5px!important;font-family:var(--sans)!important;font-size:12px!important;padding:10px 12px!important}
 .pt{font-family:var(--sans);font-size:13px}
 .pd{font-family:var(--sans);font-size:11.5px;line-height:1.5}
 .ps{font-family:var(--mono);font-size:9.5px}
@@ -84,12 +84,12 @@ button.tbox:hover,.tbox.on{background:#0b1a10;color:var(--g);border-color:var(--
 .cz-foot a{color:var(--t)}
 .cz-recent{margin:4px 0 0;padding-left:14px}
 .cz-recent li{margin:2px 0}
-.cz-tip .mapboxgl-popup-content{padding:8px 10px!important;border-color:rgba(255,7,58,.55)!important}
+.cz-tip .maplibregl-popup-content{padding:8px 10px!important;border-color:rgba(255,7,58,.55)!important}
 .cz-tip .cz{width:280px}
 
 /* Satellite card */
-.sat-card .mapboxgl-popup-content{width:372px;max-width:372px!important;padding:0!important;border-color:#2b4a5e!important;overflow:hidden}
-.sat-card .mapboxgl-popup-close-button{font-size:18px;color:#9fb3bf!important;right:6px;top:4px;z-index:2}
+.sat-card .maplibregl-popup-content{width:372px;max-width:372px!important;padding:0!important;border-color:#2b4a5e!important;overflow:hidden}
+.sat-card .maplibregl-popup-close-button{font-size:18px;color:#9fb3bf!important;right:6px;top:4px;z-index:2}
 .sc-head{padding:12px 34px 10px 14px;background:linear-gradient(180deg,#0f1a22,#0c0d0f);border-bottom:1px solid #1f3442}
 .sc-kicker{font:600 9px var(--mono);letter-spacing:.16em;color:#6f8a99;text-transform:uppercase}
 .sc-name{display:flex;align-items:center;gap:8px;font:600 18px/1.2 var(--sans);color:#35d0ff;margin-top:3px;letter-spacing:.01em}
@@ -109,7 +109,7 @@ button.tbox:hover,.tbox.on{background:#0b1a10;color:var(--g);border-color:var(--
 .sc-foot{padding:7px 14px 10px;border-top:1px solid var(--border);font:9.5px/1.45 var(--mono);color:var(--dim)}
 
 /* Hover tooltip for satellites */
-.sat-tip .mapboxgl-popup-content{padding:6px 9px!important;font-size:11px!important}
+.sat-tip .maplibregl-popup-content{padding:6px 9px!important;font-size:11px!important}
 
 /* Place search */
 #place-search{position:absolute;top:calc(var(--top-h, 50px) + 10px);left:50%;transform:translateX(-50%);z-index:30;width:290px;font-family:var(--sans)}

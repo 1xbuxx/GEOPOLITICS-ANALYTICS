@@ -7,8 +7,8 @@ body.alliance-mode #root { grid-template-columns: 0 minmax(0, 1fr) 0 !important;
 body.alliance-mode #topbar, body.alliance-mode #left, body.alliance-mode #right, body.alliance-mode #sb,
 body.alliance-mode #lp, body.alliance-mode #lp-right, body.alliance-mode #bottom-band, body.alliance-mode #tz, body.alliance-mode #tz-open,
 body.alliance-mode #space-canvas, body.alliance-mode #box-briefing, body.alliance-mode #xb-panel, body.alliance-mode #toggle-left, body.alliance-mode #toggle-right,
-body.alliance-mode #phone-panels-btn, body.alliance-mode #phone-panels-sheet, body.alliance-mode .mapboxgl-ctrl-top-right, body.alliance-mode .mapboxgl-ctrl-bottom-right,
-body.alliance-mode .mapboxgl-ctrl-bottom-left, body.alliance-mode #place-search, body.alliance-mode #ps, body.alliance-mode #polish-search, body.alliance-mode .mbdg { display: none !important; }
+body.alliance-mode #phone-panels-btn, body.alliance-mode #phone-panels-sheet, body.alliance-mode .maplibregl-ctrl-top-right, body.alliance-mode .maplibregl-ctrl-bottom-right,
+body.alliance-mode .maplibregl-ctrl-bottom-left, body.alliance-mode #place-search, body.alliance-mode #ps, body.alliance-mode #polish-search, body.alliance-mode .mbdg { display: none !important; }
 #al-ui .al-top { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; pointer-events: auto; flex-wrap: wrap; justify-content: center; max-width: 96vw; }
 #al-ui .al-btn { background: rgba(10,14,22,.92); color: #e6edf5; border: 1px solid #343a40; border-radius: 4px; padding: 7px 14px; font: 600 12px var(--mono, monospace); letter-spacing: .08em; cursor: pointer; }
 #al-ui .al-btn:hover { border-color: #38bdf8; }
@@ -22,8 +22,8 @@ body.alliance-mode .mapboxgl-ctrl-bottom-left, body.alliance-mode #place-search,
 #al-ui .al-src { color: #8f9ba4; font-size: 9.5px; margin-top: 6px; line-height: 1.35; }
 #al-ui .al-clock { position: absolute; right: 12px; bottom: 12px; pointer-events: none; background: rgba(8,10,14,.85); border: 1px solid #343a40; border-radius: 5px; padding: 6px 10px; font: 500 11px var(--mono, monospace); }
 #al-ui .al-hint { position: absolute; top: 58px; left: 50%; transform: translateX(-50%); pointer-events: none; color: #cbd5e1; font-size: 12px; background: rgba(8,10,14,.7); padding: 4px 10px; border-radius: 4px; text-align: center; }
-.al-popup .mapboxgl-popup-content { background: rgba(8,10,14,.95); color: #e6edf5; border: 1px solid #343a40; font-size: 12px; }
-.al-popup .mapboxgl-popup-tip { border-top-color: rgba(8,10,14,.95); }
+.al-popup .maplibregl-popup-content { background: rgba(8,10,14,.95); color: #e6edf5; border: 1px solid #343a40; font-size: 12px; }
+.al-popup .maplibregl-popup-tip { border-top-color: rgba(8,10,14,.95); }
 
 #topbar #btn-alliances { flex: none; align-self: center; margin: 0 8px; border-color: #38bdf8; color: #bae6fd; white-space: nowrap; }
 

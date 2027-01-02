@@ -510,7 +510,7 @@
       });
       if (map.getLayer('pz-zones-halo')) map.removeLayer('pz-zones-halo');
       upsert(map, 'pz-labels', g.labels, () => {
-        map.addLayer({ id: 'pz-labels', type: 'symbol', source: 'pz-labels', layout: { 'text-field': ['get', 'name'], 'text-size': 10.5, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-font': ['Open Sans Semibold', 'Arial Unicode MS Bold'], 'text-optional': true }, paint: { 'text-color': '#ffe3e6', 'text-halo-color': 'rgba(10,10,11,.9)', 'text-halo-width': 1.4 } });
+        map.addLayer({ id: 'pz-labels', type: 'symbol', source: 'pz-labels', layout: { 'text-field': ['get', 'name'], 'text-size': 10.5, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-font': ['Open Sans Bold'], 'text-optional': true }, paint: { 'text-color': '#ffe3e6', 'text-halo-color': 'rgba(10,10,11,.9)', 'text-halo-width': 1.4 } });
       });
     } catch { /* style changing */ }
   }
@@ -682,7 +682,7 @@
     const map = bridge.getMap();
     hoverPopup?.remove();
     briefPopup?.remove();
-    briefPopup = new mapboxgl.Popup({ closeButton: true, maxWidth: '360px', className: 'cz-popup' }).setLngLat([zone.lon, zone.lat]).setHTML(zoneSummaryHtml(zone, false)).addTo(map);
+    briefPopup = new maplibregl.Popup({ closeButton: true, maxWidth: '360px', className: 'cz-popup' }).setLngLat([zone.lon, zone.lat]).setHTML(zoneSummaryHtml(zone, false)).addTo(map);
     pinnedIdx = zone;
   }
 
@@ -697,7 +697,7 @@
       if (!hit) { if (hoverPopup) { hoverPopup.remove(); hoverPopup = null; } return; }
       map.getCanvas().style.cursor = 'pointer';
       if (briefPopup?.isOpen() && pinnedIdx === hit.zone) return;
-      if (!hoverPopup) hoverPopup = new mapboxgl.Popup({ closeButton: false, closeOnClick: false, maxWidth: '320px', className: 'cz-tip', offset: 12 });
+      if (!hoverPopup) hoverPopup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, maxWidth: '320px', className: 'cz-tip', offset: 12 });
       hoverPopup.setLngLat(e.lngLat).setHTML(zoneSummaryHtml(hit.zone, true)).addTo(map);
     });
     map.on('mouseout', () => { hoverPopup?.remove(); hoverPopup = null; });
@@ -718,7 +718,7 @@
       if (!hit) return;
       ev.stopPropagation();
       ev.preventDefault();
-      document.querySelectorAll('#map .mapboxgl-popup').forEach((p) => { if (!p.classList.contains('cz-popup')) p.querySelector('.mapboxgl-popup-close-button')?.click(); });
+      document.querySelectorAll('#map .maplibregl-popup').forEach((p) => { if (!p.classList.contains('cz-popup')) p.querySelector('.maplibregl-popup-close-button')?.click(); });
       openBrief(hit.zone);
     }, true);
   }
@@ -838,7 +838,7 @@
       const map = bridge.getMap();
       pin?.remove();
       if (r[4] === 'country' || r[4] === 'region') return;
-      pin = new mapboxgl.Popup({ closeButton: true, closeOnClick: false, offset: 10, className: 'ps-pin' }).setLngLat([r[1], r[2]])
+      pin = new maplibregl.Popup({ closeButton: true, closeOnClick: false, offset: 10, className: 'ps-pin' }).setLngLat([r[1], r[2]])
         .setHTML('<div class="pt">' + esc(r[0]) + '</div><div class="pd">' + esc(SEARCH_KIND[r[4]] || r[4]) + (typeof r[3] === 'string' && r[3] ? ' · ' + esc(r[3]) : '') + '</div>').addTo(map);
     }
     function go(r) {
@@ -1112,7 +1112,7 @@
         const g = USNI[+f.properties.idx];
         html = '<div class="cz"><div class="cz-kicker">US Navy · reported location</div><div class="cz-title">' + esc(g.area) + '</div><ul class="cz-recent">' + g.ships.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul><div class="cz-foot">Source: ' + esc(USNI_SRC) + '. ' + (g.kind === 'sea' ? 'Area marker only: the report gives the sea area, not an exact position.' : 'Plotted at the named port.') + '</div></div>';
       }
-      warshipPopup = new mapboxgl.Popup({ closeButton: true, maxWidth: '340px', className: 'cz-popup' }).setLngLat(f.geometry.coordinates).setHTML(html).addTo(map);
+      warshipPopup = new maplibregl.Popup({ closeButton: true, maxWidth: '340px', className: 'cz-popup' }).setLngLat(f.geometry.coordinates).setHTML(html).addTo(map);
     });
   }
 
