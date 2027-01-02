@@ -14,12 +14,12 @@ const BUNDLE_PATH = '/runtime_data/scheduled/bundle.json';
 const FIRMS_PATH = '/api/layers/firms';
 // NASA FIRMS active-fire CSVs are public and key-free, but send no CORS headers and are
 // ~6 MB / ~80k rows per satellite, so the browser cannot use them directly. This worker
-// fetches NOAA-20 + Suomi NPP VIIRS (last 24 h), keeps the strongest heat detections and
+// fetches NOAA-20 + NOAA-21 VIIRS (last 24 h), keeps the strongest heat detections and
 // serves small GeoJSON. FIRMS is DELAYED by hours after each satellite overpass: it shows
 // fires / heat aftermath, never a missile launch or interception in real time.
 const FIRMS_SOURCES = [
   'https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Global_24h.csv',
-  'https://firms.modaps.eosdis.nasa.gov/data/active_fire/suomi-npp-viirs-c2/csv/SUOMI_VIIRS_C2_Global_24h.csv',
+  'https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-21-viirs-c2/csv/J2_VIIRS_C2_Global_24h.csv',
 ];
 const FIRMS_NOTE = 'NASA FIRMS VIIRS thermal anomalies, last 24 h, strongest detections only (FRP >= 10 MW, low-confidence removed, merged on a 0.05 degree grid, max 6000 shown). DELAYED: published hours after each satellite overpass. Heat/fire aftermath only - not missile launch or interception detection.';
 
@@ -60,7 +60,7 @@ async function firmsLayer(request) {
   for (const r of rows) if (r.at > latest) latest = r.at;
   const body = JSON.stringify({
     ok: ok > 0, id: 'firms', label: 'Thermal heat - NASA FIRMS (delayed)',
-    source: 'NASA FIRMS (VIIRS NOAA-20 + Suomi NPP, public key-free CSV)',
+    source: 'NASA FIRMS (VIIRS NOAA-20 + NOAA-21, public key-free CSV)',
     note: FIRMS_NOTE, data_state: ok > 0 ? 'delayed_feed' : 'stale_gap',
     fetched_at: new Date().toISOString(), dataset_date: latest ? latest.slice(0, 10) : null,
     total: rows.length,
