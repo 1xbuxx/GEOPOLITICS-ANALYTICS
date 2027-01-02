@@ -29,6 +29,7 @@
     ['natural', 'Natural / climate events', '🌪️', '#fb923c', false, 'dot'],
     ['alerts', 'Weather / disaster alerts', '⚠️', '#f97316', false, 'dot'],
     ['internet', 'Internet disruption', '📡', '#e879f9', false, 'pin'],
+    ['firms', 'Thermal heat · NASA FIRMS (delayed hours)', '🌡️', '#ff6b35', false, 'dot'],
   ];
   const ORBIT = [
     ['nasa', 'NASA + partners', '#e879f9', true], ['military', 'Military / recon', '#ff073a', true], ['starlink', 'Starlink', '#e5e7eb', true],
@@ -76,7 +77,7 @@
     try {
       if (map.getSource(src)) { map.getSource(src).setData(data); return; }
       if (!l.on) return;
-      const cluster = ['bases', 'datacenters', 'minerals'].includes(l.id);
+      const cluster = ['bases', 'datacenters', 'minerals', 'firms'].includes(l.id);
       map.addSource(src, { type: 'geojson', data, ...(cluster ? { cluster: true, clusterRadius: 34, clusterMaxZoom: 4 } : {}) });
       if (l.style === 'line') {
         map.addLayer({ id: src, type: 'line', source: src, paint: { 'line-color': l.color, 'line-width': 1.1, 'line-opacity': 0.75, 'line-dasharray': [0, 4, 3] } });
@@ -158,7 +159,7 @@
   function pick(e) {
     const map = bridge.getMap();
     const ids = [...layers.keys()].map((k) => `geo-${k}`).concat('geo-acnear', 'geo-navint').filter((id) => map.getLayer(id));
-    const clusters = ['bases', 'datacenters', 'minerals'].map((k) => `geo-${k}-cluster`).filter((id) => map.getLayer(id));
+    const clusters = ['bases', 'datacenters', 'minerals', 'firms'].map((k) => `geo-${k}-cluster`).filter((id) => map.getLayer(id));
     if (!ids.length && !clusters.length) return false;
     const f = map.queryRenderedFeatures(e.point, { layers: ids.concat(clusters) })[0];
     if (!f) return false;

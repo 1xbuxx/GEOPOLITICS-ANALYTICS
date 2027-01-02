@@ -6,7 +6,7 @@
   const safeUrl = (u) => (/^https?:\/\//i.test(u) ? u : '#');
   const fmt = (iso) => (iso ? new Date(iso).toISOString().replace('T', ' ').slice(0, 16) + 'Z' : '—');
   const day = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).toUpperCase().replace(',', '');
-  const STATE_LABEL = { live_feed: 'LIVE', cached_last_known: 'CACHED', fallback_provider: 'FALLBACK', stale_gap: 'STALE / GAP' };
+  const STATE_LABEL = { live_feed: 'LIVE', cached_last_known: 'CACHED', fallback_provider: 'FALLBACK', stale_gap: 'STALE / GAP', delayed_feed: 'DELAYED' };
   const badge = (s) => `<span class="dstate ds-${esc(s || 'stale_gap')}" title="${esc(s)}">${STATE_LABEL[s] || 'STALE / GAP'}</span>`;
   window.OSINT_STATE_BADGE = badge;
 

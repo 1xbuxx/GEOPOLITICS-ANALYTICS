@@ -273,6 +273,17 @@
       for (const a of last.values()) if (a.level !== 'normal' && a2.has(a.entity.code)) by.set(a.entity.code, [...(by.get(a.entity.code) || []), a]);
       return { features: [...by].map(([code, list]) => pt(a2.get(code).lon, a2.get(code).lat, list[0].entity.name, list.map((a) => `${a.datasource}: ${a.level}`).join(', '), { level: list.some((a) => a.level === 'critical') ? 'critical' : 'warning' })) };
     } },
+    // NASA FIRMS thermal heat: the public CSVs are key-free but send no CORS headers, so the
+    // Cloudflare worker proxies + filters them. DELAYED hours after overpass; heat/fire
+    // aftermath only, never missile launch/interception detection.
+    firms: { maxStale: DAY, live: async () => {
+      let j = null;
+      for (const url of ['/api/layers/firms', 'https://project-osint.pages.dev/api/layers/firms']) {
+        try { j = await remote(url, { timeout: 60000 }); if (j && j.geojson) break; } catch { j = null; }
+      }
+      if (!j || !j.geojson) throw new Error('FIRMS proxy unreachable');
+      return { features: j.geojson.features, state: j.data_state || 'delayed_feed', source: j.source, note: j.note, datasetDate: j.dataset_date };
+    } },
   };
 
   // Live results are kept for a while so the page's own refresh timers do not re-download.
@@ -301,8 +312,8 @@
   async function layer(id) {
     const def = LAYERS[id];
     const snap = await saved(`layer_${id}`);
-    if (!def || !snap) return null;
-    const base = cachedCopy(snap, def.maxStale);
+    if (!def || (!snap && !def.live)) return null;
+    const base = snap ? cachedCopy(snap, def.maxStale) : { data_state: 'stale_gap', offline_saved_copy: false, source: '', note: '', total: 0, geojson: { type: 'FeatureCollection', features: [] } };
     if (id === 'economic' && base.data_state !== 'stale_gap') base.data_state = 'cached_last_known';
     if (id === 'chokepoints' && base.dataset_date && Date.now() - Date.parse(base.dataset_date) > 14 * DAY) base.data_state = 'stale_gap';
     if (!def.live) return base;
@@ -311,6 +322,7 @@
     return {
       ...base, offline_saved_copy: false, data_state: out.state || 'live_feed', fetched_at: nowIso(), age_s: 0, error: null,
       dataset_date: out.datasetDate ?? base.dataset_date ?? null, total: out.features.length,
+      source: out.source ?? base.source, note: out.note ?? base.note,
       geojson: { type: 'FeatureCollection', features: out.features },
     };
   }

@@ -100,6 +100,31 @@ async function chokepoints() {
   return { features, datasetDate: latest ? new Date(latest).toISOString().slice(0, 10) : null, forceState: latest && Date.now() - latest < 14 * DAY ? null : 'stale_gap' };
 }
 
+
+// NASA FIRMS thermal heat (VIIRS): public key-free CSVs, delayed hours after overpass.
+// Strongest detections only; heat/fire aftermath, not missile launch/interception.
+function parseFirms(csv, cells = new Map()) {
+  const lines = csv.split('\n');
+  const head = lines[0].split(',');
+  const ix = Object.fromEntries(head.map((h, i) => [h.trim(), i]));
+  for (let n = 1; n < lines.length; n++) {
+    const c = lines[n].split(',');
+    if (c.length < head.length) continue;
+    const lat = Number(c[ix.latitude]), lon = Number(c[ix.longitude]), frp = Number(c[ix.frp]);
+    if (!Number.isFinite(lat) || !Number.isFinite(lon) || !(frp >= 10) || c[ix.confidence] === 'low') continue;
+    const key = `${Math.round(lat / 0.05)},${Math.round(lon / 0.05)}`;
+    const prev = cells.get(key);
+    if (prev && prev.frp >= frp) continue;
+    const time = String(c[ix.acq_time]).padStart(4, '0');
+    cells.set(key, { lat, lon, frp, conf: c[ix.confidence], sat: c[ix.satellite], at: `${c[ix.acq_date]} ${time.slice(0, 2)}:${time.slice(2)}Z`, bright: c[ix.bright_ti4] });
+  }
+  return cells;
+}
+function firmsFeatures(cells) {
+  return [...cells.values()].sort((a, b) => b.frp - a.frp).slice(0, 6000)
+    .map((r) => pt(r.lon, r.lat, `Thermal heat ${Math.round(r.frp)} MW`, `Fire radiative power ${r.frp} MW - brightness ${r.bright} K - confidence ${r.conf} - ${r.sat} detected ${r.at} (delayed hours; heat/fire, not a missile launch)`));
+}
+
 const D = (id, label, source, ttl, maxStale, note, load) => ({ id, label, source, ttl, maxStale, note, load });
 const DEFS = [
   D('nuclear', 'Nuclear sites / plants', 'OpenStreetMap contributors (ODbL) via Overpass', 7 * DAY, 30 * DAY, 'Features tagged plant:source=nuclear. Power plants and some related sites; not every nuclear facility. Weapons sites are not covered.', async () => ({ features: osmPoints(await overpass('nwr["plant:source"="nuclear"];'), (t) => ['Nuclear plant', t.operator, t['plant:output:electricity']].filter(Boolean).join(' · '), 0.03) })),
@@ -128,6 +153,14 @@ const DEFS = [
   }),
   D('natural', 'Natural / climate events', 'NASA EONET', 30 * MIN, DAY, 'Open events tracked by EONET. Events, not climate anomaly measurements.', async () => ({ features: (await get('https://eonet.gsfc.nasa.gov/api/v3/events?status=open&limit=500')).events.map((e) => { const g = e.geometry[e.geometry.length - 1]; return g?.type === 'Point' ? pt(g.coordinates[0], g.coordinates[1], e.title, `${e.categories[0]?.title || ''} · last position ${String(g.date).slice(0, 10)}`) : null; }).filter(Boolean) })),
   D('alerts', 'Weather / disaster alerts', 'GDACS (UN / European Commission)', 10 * MIN, 6 * HOUR, 'Current GDACS alerts.', async () => ({ features: (await get('https://www.gdacs.org/gdacsapi/api/events/geteventlist/EVENTS4APP')).features.filter((f) => f.geometry?.type === 'Point').map((f) => pt(f.geometry.coordinates[0], f.geometry.coordinates[1], f.properties.name, `${f.properties.alertlevel} alert · ${String(f.properties.fromdate || '').slice(0, 10)}`, { level: f.properties.alertlevel })) })),
+  D('firms', 'Thermal heat - NASA FIRMS (delayed)', 'NASA FIRMS (VIIRS NOAA-20 + Suomi NPP, public key-free CSV)', 30 * MIN, DAY, 'Thermal anomalies last 24 h, strongest only (FRP >= 10 MW, low-confidence removed, 0.05 degree grid, max 6000). DELAYED hours after satellite overpass: heat/fire aftermath only, not missile launch or interception detection.', async () => {
+    const cells = new Map();
+    for (const url of ['https://firms.modaps.eosdis.nasa.gov/data/active_fire/noaa-20-viirs-c2/csv/J1_VIIRS_C2_Global_24h.csv', 'https://firms.modaps.eosdis.nasa.gov/data/active_fire/suomi-npp-viirs-c2/csv/SUOMI_VIIRS_C2_Global_24h.csv']) {
+      try { parseFirms(await get(url, { text: true, timeout: 90000 }), cells); } catch { /* serve the other satellite */ }
+    }
+    const features = firmsFeatures(cells);
+    return { features, forceState: 'delayed_feed' };
+  }),
   D('internet', 'Internet disruption', 'IODA (Georgia Tech)', 15 * MIN, 3 * HOUR, 'Countries whose latest signal in the past 24 h is flagged warning or critical. Automated detection, not a confirmed shutdown.', async () => {
     const now = Math.floor(Date.now() / 1000);
     const j = await get(`https://api.ioda.inetintel.cc.gatech.edu/v2/outages/alerts?from=${now - 86400}&until=${now}&entityType=country&limit=2000`);
@@ -200,4 +233,4 @@ async function getLayer(id) {
   };
 }
 
-module.exports = { getLayer, save, DEFS, parseShips, osmPoints };
+module.exports = { getLayer, save, DEFS, parseShips, osmPoints, parseFirms, firmsFeatures };

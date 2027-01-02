@@ -5,7 +5,8 @@
     "/runtime_data/offline/news.js",
     "/runtime_data/offline/analysis.js",
     "/runtime_data/offline/scout.js",
-    "/runtime_data/scheduled/bundle.json"
+    "/runtime_data/scheduled/bundle.json",
+    "/api/layers/firms"
   ],
   "exclude": []
 }
