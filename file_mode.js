@@ -228,9 +228,9 @@
   }
 
   const LAYERS = {
-    bases: { maxStale: 30 * DAY },
-    cables: { maxStale: 60 * DAY },
-    economic: { maxStale: 90 * DAY },
+    bases: { maxStale: 30*DAY, live: async()=>({features: osmPoints(await overpass('nwr["military"~"^(base|airfield|naval_base|barracks)$"]["name"];'),t=>['Military site',t.operator].filter(Boolean).join(' · '),0.02)}) },
+    cables: { maxStale: 60*DAY, live: async()=>({features: osmPoints(await overpass('nwr["telecom"="cable"]["name"];'),t=>'Telecom cable (OSM)',0.05)}) },
+    economic: { maxStale: 90*DAY, live: async()=>{ const j=await remote('https://api.worldbank.org/v2/country/all/indicator/FP.CPI.TOTL.ZG?format=json&per_page=20000&date=2023:2026'); const {a2}=await countryPoints(); const seen=new Set(),features=[]; for(const r of (j[1]||[])){ if(r.value==null||seen.has(r.country.id)||!a2.has(r.country.id))continue; seen.add(r.country.id); const c=a2.get(r.country.id); features.push(pt(c.lon,c.lat,r.country.value,`Inflation ${Number(r.value).toFixed(1)}% (${r.date}, World Bank)`)); } return {features,state:'live_feed'}; } },
     nuclear: { maxStale: 30 * DAY, live: async () => ({ features: osmPoints(await overpass('nwr["plant:source"="nuclear"];'), (t) => ['Nuclear plant', t.operator, t['plant:output:electricity']].filter(Boolean).join(' · '), 0.03) }) },
     minerals: { maxStale: 30 * DAY, live: async () => ({ features: osmPoints(await overpass('nwr["resource"~"(^|;)(lithium|cobalt|nickel|graphite|manganese|copper|uranium|rare_earth|rare_earths|platinum|tungsten|vanadium|antimony|gallium|germanium|tantalum|coltan)($|;)"]["name"];'), (t) => `Resource: ${String(t.resource).replace(/;/g, ', ')}`, 0.02) }) },
     datacenters: { maxStale: 30 * DAY, live: async () => ({ features: osmPoints(await overpass('nwr["telecom"="data_center"];'), (t) => ['Data centre', t.operator].filter(Boolean).join(' · ')) }) },

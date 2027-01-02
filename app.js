@@ -634,8 +634,8 @@
     const note = document.createElement('div');
     note.className = 'hud-src';
     note.textContent = ['ev', 'ng'].includes(layer)
-      ? `SNAPSHOT ${DATA.meta?.snapshotDate || ''} — not live`
-      : 'Static reference layer — not live';
+      ? 'Live-wire derived — verify with linked reporting'
+      : 'Reference geography — status from live layers';
     if (layer === 'nv') {
       const live = window.OSINT_HUD_LIVE?.chokepointLine(props.id);
       note.textContent = 'Status and description are static reference, not live.';
