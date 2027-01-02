@@ -43,7 +43,7 @@ function parseFirms(csv, cells) {
 
 async function firmsLayer(request) {
   const cache = caches.default;
-  const cacheKey = new Request(new URL(FIRMS_PATH, request.url).toString());
+  const cacheKey = new Request(new URL(FIRMS_PATH + '?v=noaa21', request.url).toString());
   const hit = await cache.match(cacheKey);
   if (hit) return hit;
   const cells = new Map();
